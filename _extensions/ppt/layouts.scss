@@ -12,6 +12,8 @@ $ppt-background-message-size: 1.95em !default;
 $ppt-background-message-max-width: 78% !default;
 $ppt-background-message-padding: 0.2em 0.34em !default;
 $ppt-source-font-size: 0.42em !default;
+$ppt-gradient-angle: 135deg !default;
+$ppt-gradient-strength: 50% !default;
 $ppt-callout-border-width: 2px !default;
 $ppt-callout-line-width: 2px !default;
 $ppt-callout-font-size: 0.7em !default;
@@ -43,6 +45,13 @@ $ppt-callout-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !default;
 
 /* Set on .reveal to follow overrides made there; see theme.scss. */
 .reveal {
+  /* Gradient backgrounds (.theme-gradient) */
+  --ppt-gradient-from: var(--ppt-accent);
+  --ppt-gradient-to: var(--ppt-secondary);
+  --ppt-gradient-angle: #{$ppt-gradient-angle};
+  --ppt-gradient-strength: #{$ppt-gradient-strength};
+  --ppt-gradient-blend: in oklab;
+
   /* Positioned callouts (.ppt-callout) */
   --ppt-callout-background: #{$ppt-callout-background};
   --ppt-callout-color: var(--ppt-body-color);
@@ -543,6 +552,49 @@ printing from dropping section-divider colors.
   text-align: center;
   text-wrap: balance;
   width: fit-content;
+}
+
+/* Gradient background in the theme's colors, for any slide. It runs from the
+   slide color through the accent and the secondary color and back. Both are
+   mixed with the slide color, so that the normal text color stays readable.
+   Reveal copies the classes of a slide to its background element, which also
+   covers the parts of the screen outside the slide. */
+.reveal .slide-background.theme-gradient {
+  background-color: var(--ppt-slide-bg);
+  background-image: linear-gradient(
+    var(--ppt-gradient-angle) var(--ppt-gradient-blend),
+    var(--ppt-slide-bg),
+    color-mix(
+        in oklab,
+        var(--ppt-gradient-from) var(--ppt-gradient-strength),
+        var(--ppt-slide-bg)
+      )
+      35%,
+    color-mix(
+        in oklab,
+        var(--ppt-gradient-to) var(--ppt-gradient-strength),
+        var(--ppt-slide-bg)
+      )
+      65%,
+    var(--ppt-slide-bg)
+  );
+}
+
+/* From the lower left instead of the upper left corner. */
+.reveal .slide-background.gradient-flip {
+  --ppt-gradient-angle: 45deg;
+}
+
+/* Pass through the hues between the two colors. */
+.reveal .slide-background.gradient-vivid {
+  --ppt-gradient-blend: in oklch;
+}
+
+.reveal .slides section.slide.theme-gradient {
+  --ppt-background-message-text-color: var(--ppt-body-color);
+  --ppt-section-text: var(--ppt-body-color);
+  --ppt-section-muted: var(--ppt-body-color);
+  background: var(--ppt-transparent);
 }
 
 /* Bold text keeps the heading's own color on dark surfaces. */

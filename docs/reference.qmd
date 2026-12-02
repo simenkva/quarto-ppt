@@ -26,6 +26,8 @@ Use these on the slide heading, for example `## Title {.no-footer}`.
 |:--|:--|
 | `.layout-background-image` | Shows a [background image or color](images.qmd#background-image) behind the content |
 | `.layout-background-message` | Shows the heading in the [center of an image](images.qmd#message-on-an-image) |
+| `.theme-gradient` | Shows a [gradient](images.qmd#gradient) in the theme's colors |
+| `.gradient-flip`, `.gradient-vivid` | Change the direction and the blending of the gradient |
 | `.iframe-fill` | Fills the space below the title with a [web page](media.qmd#web-page-below-the-title) |
 | `.video-only` | Uses the whole slide for a [video](media.qmd#videos) |
 | `.no-title` | Hides the title and gives its space to the content |
@@ -66,7 +68,7 @@ These settings in [`_brand.yml`](styling.qmd) are used. All are optional.
 |:--|:--|
 | `color.primary` | Accent color |
 | `color.background`, `color.foreground` | Slide background and text |
-| `color.secondary` | Callouts: border, line and dot |
+| `color.secondary` | Callouts (border, line and dot) and the second color of gradients |
 | `color.dark` | Background of section slides |
 | `color.light` | Background of boxes and striped table rows; not used on dark slides |
 | `color.info`, `color.success`, `color.warning`, `color.danger` | Quarto's callout blocks: note, tip, warning and important |
@@ -100,6 +102,7 @@ Set these in [`custom.scss`](styling.qmd#other-settings). The defaults below app
 | Property | Default | Used for |
 |:--|:--|:--|
 | `--ppt-accent` | `#0f6cbd` | Accent |
+| `--ppt-secondary` | `secondary` in the brand file, or accent | Callouts and gradients |
 | `--ppt-link-color` | Accent | Links |
 | `--ppt-heading-color` | `#17365d` | Headings and bold text |
 | `--ppt-body-color` | `#20252b` | Text |
@@ -149,14 +152,26 @@ Lengths in `px` refer to a slide of 1600 × 900 pixels.
 | `--ppt-background-message-padding` | `0.2em 0.34em` | Space around the message text |
 | `--ppt-cover-position` | `50% 50%` | Position of a `.cover-image` |
 
+### Gradients
+
+| Property | Default | Used for |
+|:--|:--|:--|
+| `--ppt-gradient-from` | Accent | First color |
+| `--ppt-gradient-to` | Same as `--ppt-secondary` | Second color |
+| `--ppt-gradient-strength` | `50%` | How much of the colors is mixed into the slide background |
+| `--ppt-gradient-angle` | `135deg` | Direction |
+| `--ppt-gradient-blend` | `in oklab` | Blending; `in oklch` gives more hues |
+
+Set these for all slides, on `.reveal`. They have no effect in the `style` of a single heading.
+
 ### Callouts
 
 | Property | Default | Used for |
 |:--|:--|:--|
 | `--ppt-callout-background` | Slide background, slightly lighter on dark slides | Box background |
 | `--ppt-callout-color` | Text color | Text |
-| `--ppt-callout-border-color` | `secondary` in the brand file, or accent | Box border |
-| `--ppt-callout-line-color` | `secondary` in the brand file, or accent | Line and dot |
+| `--ppt-callout-border-color` | Same as `--ppt-secondary` | Box border |
+| `--ppt-callout-line-color` | Same as `--ppt-secondary` | Line and dot |
 | `--ppt-callout-border-width` | `2px` | Box border |
 | `--ppt-callout-line-width` | `2px` | Line |
 | `--ppt-callout-dot-size` | `14px` | Dot at the end of the line |

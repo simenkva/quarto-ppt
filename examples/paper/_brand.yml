@@ -1,12 +1,14 @@
-# Warm paper background with a deep red accent.
+# Warm paper background with deep red and teal.
 color:
   palette:
     paper: "#FBF6EC"
     ink: "#2B2420"
     brick: "#A63D2F"
+    teal: "#2F6F73"
   background: paper
   foreground: ink
   primary: brick
+  secondary: teal
 
 typography:
   fonts:

@@ -26,7 +26,7 @@ color:
   light: "#F3E9D8"
 ```
 
-- `secondary` is the color of [callouts](callouts.qmd).
+- `secondary` is the color of [callouts](callouts.qmd) and the second color of [gradients](images.qmd#gradient).
 - `dark` is the background of section slides.
 - `light` is the background of boxes and every second table row.
 

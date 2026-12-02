@@ -1,5 +1,5 @@
 ---
-title: "Images"
+title: "Images and backgrounds"
 ---
 
 Images are scaled to fit their region, so you do not need to set a size.
@@ -72,4 +72,29 @@ If the text is hard to read, give it a background:
 
 ```markdown
 ## A message {.layout-background-message background-image="image.jpg" style="--ppt-background-message-text-bg: rgb(0 0 0 / 55%);"}
+```
+
+## Gradient
+
+Add `.theme-gradient` to a heading to get a gradient in your [theme's colors](styling.qmd). It is a good alternative when you do not have an image for a message.
+
+{{< slide a-message-on-a-gradient >}}
+
+The gradient goes diagonally from the background color, through `primary` and `secondary`, and back. The two colors are mixed half and half with the background, so the text is easy to read. Without a `secondary` color, only `primary` is used, as here. The [example styles](examples.qmd) have both.
+
+It also works on ordinary slides and section slides:
+
+{{< slide content-on-a-gradient >}}
+
+Add one or both of these classes to vary it:
+
+- `.gradient-flip` starts in the lower left corner.
+- `.gradient-vivid` also shows the hues between the two colors, for example blue between green and violet. It can be colorful, so check that it suits your theme. In PDF export, it looks like the normal gradient.
+
+{{< slide a-flipped-gradient >}}
+
+To change all gradients, set the [gradient properties](reference.qmd#gradients) in `custom.scss`. For a gradient of your own on a single slide, use Reveal's `background-gradient` with dark or light text as needed:
+
+```markdown
+## A message {.layout-background-message background-gradient="linear-gradient(45deg, #ffd6e8, #d6fff6)" style="--ppt-background-message-text-color: #102a43;"}
 ```

@@ -77,7 +77,7 @@ format: ppt-revealjs
 
 ## Where to go next
 
-- [Text layouts](text-layouts.qmd), [images](images.qmd) and [web pages and videos](media.qmd) show the layouts you can choose from.
+- [Text layouts](text-layouts.qmd), [images and backgrounds](images.qmd) and [web pages and videos](media.qmd) show the layouts you can choose from.
 - [Callouts](callouts.qmd) explains how to point at something on a slide.
 - [Fonts and colors](styling.qmd) shows how to give the slides your own style.
 - [Reference](reference.qmd) lists all classes and settings.

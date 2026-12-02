@@ -30,7 +30,7 @@ format:
 
 ## Midnight
 
-Light text on a dark background, with an amber accent.
+Light text on a dark background, with an amber accent and violet callouts.
 
 {{< deck examples/midnight/example.html#/text-and-a-callout "The midnight style" >}}
 
@@ -55,7 +55,7 @@ format:
 
 ## Paper
 
-A warm background with a deep red accent.
+A warm background with a deep red accent and teal callouts.
 
 {{< deck examples/paper/example.html#/text-and-a-callout "The paper style" >}}
 

@@ -191,11 +191,12 @@ $ppt-callout-background: if(
   color-mix(in srgb, var(--ppt-body-color) 12%, var(--ppt-slide-bg)),
   var(--ppt-slide-bg)
 ) !default;
-$ppt-callout-border-color: if(
+$ppt-secondary-color: if(
   variable-exists("secondary"),
   $secondary,
   var(--ppt-accent)
 ) !default;
+$ppt-callout-border-color: var(--ppt-secondary) !default;
 $ppt-callout-line-color: $ppt-callout-border-color !default;
 
 // Quarto's own callout blocks (.callout-note and so on)
@@ -297,6 +298,7 @@ $code-block-border-color: $ppt-border-color !default;
   --ppt-content-box-bg: var(--ppt-surface);
   --ppt-background-message-text-color: var(--ppt-background-message-fg);
   --ppt-background-message-text-bg: var(--ppt-background-message-bg);
+  --ppt-secondary: #{$ppt-secondary-color};
   --ppt-title-accent: var(--ppt-accent);
   --ppt-statement-accent: var(--ppt-accent);
 }

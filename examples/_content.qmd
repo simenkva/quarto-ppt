@@ -13,7 +13,7 @@ A short line that introduces the next part.
 ::::
 
 ::: {.ppt-callout target="wave" relx="22" rely="26"}
-Callouts use the same colors.
+Callouts use the secondary color.
 :::
 
 ## Two boxes
@@ -57,3 +57,5 @@ State the single idea the audience should remember.
 :::
 
 ::::
+
+## A central message on a **gradient** {.layout-background-message .theme-gradient}

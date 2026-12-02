@@ -1,12 +1,14 @@
-# Light text on a dark background.
+# Light text on a dark background, with amber and violet.
 color:
   palette:
     night: "#12182B"
     mist: "#E6EAF5"
     amber: "#F2B84B"
+    violet: "#B58CFF"
   background: night
   foreground: mist
   primary: amber
+  secondary: violet
 
 typography:
   fonts:

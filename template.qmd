@@ -227,6 +227,8 @@ for rule in (simpson, trapezoid, midpoint):
 
 ## A *central* message with **emphasis** {.layout-background-message background-image="assets/example.svg"}
 
+## A message on a gradient {.layout-background-message .theme-gradient}
+
 # Embedded web pages
 
 ## A web page in a column

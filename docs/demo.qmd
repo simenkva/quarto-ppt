@@ -295,6 +295,19 @@ Made with support from our partners.
 
 ## A *central* message {.layout-background-message background-image="assets/example.svg"}
 
+## A message on a **gradient** {.layout-background-message .theme-gradient}
+
+## A flipped gradient {.layout-background-message .theme-gradient .gradient-flip}
+
+## Content on a gradient {.theme-gradient}
+
+::: {.slide-content}
+
+- First point
+- Second point
+
+:::
+
 ## Web page in a column
 
 :::: {.ppt-columns .ratio-40-60}
