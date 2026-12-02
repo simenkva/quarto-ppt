@@ -1,0 +1,321 @@
+/*-- scss:defaults --*/
+
+$ppt-body-font: "Aptos", "Aptos Display", Arial, Helvetica, sans-serif !default;
+$ppt-heading-font: "Aptos Display", "Aptos", Arial, Helvetica, sans-serif !default;
+$ppt-mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !default;
+$ppt-heading-weight: 600 !default;
+$ppt-root-font-size: 38px !default;
+$ppt-heading-color: #17365d !default;
+$ppt-body-color: #20252b !default;
+$ppt-accent-color: #0f6cbd !default;
+$ppt-muted-color: #68717b !default;
+$ppt-slide-background: #ffffff !default;
+$ppt-border-color: #d6dde5 !default;
+$ppt-surface-color: #f8fafc !default;
+$ppt-blockquote-background: #f6f9fc !default;
+$ppt-table-header-background: #edf3f8 !default;
+$ppt-inline-code-background: #eef3f8 !default;
+$ppt-inline-code-color: $ppt-heading-color !default;
+$ppt-code-block-background: #f5f7fa !default;
+$ppt-section-background: #102a43 !default;
+$ppt-section-text-color: #ffffff !default;
+$ppt-section-muted-color: #cbd9e7 !default;
+$ppt-transparent-color: transparent !default;
+$ppt-background-image-overlay: $ppt-transparent-color !default;
+$ppt-background-message-text-color: #ffffff !default;
+$ppt-background-message-text-background: $ppt-transparent-color !default;
+// Backwards-compatible SCSS aliases.
+$ppt-background-message-foreground: $ppt-background-message-text-color !default;
+$ppt-background-message-background: $ppt-background-message-text-background !default;
+$ppt-debug-color: #d13438 !default;
+$ppt-debug-title-background: rgba($ppt-debug-color, 0.08) !default;
+$ppt-debug-title-outline: rgba($ppt-debug-color, 0.55) !default;
+$ppt-debug-content-background: rgba($ppt-accent-color, 0.06) !default;
+$ppt-debug-content-outline: rgba($ppt-accent-color, 0.55) !default;
+$ppt-border-radius: 12px !default;
+$ppt-title-border-width: 11px !default;
+$ppt-statement-border-width: 0.18em !default;
+
+$body-bg: $ppt-slide-background !default;
+$body-color: $ppt-body-color !default;
+$link-color: $ppt-accent-color !default;
+$presentation-font-size-root: $ppt-root-font-size !default;
+$presentation-font-family: $ppt-body-font !default;
+$presentation-heading-font: $ppt-heading-font !default;
+$presentation-heading-color: $ppt-heading-color !default;
+$presentation-heading-font-weight: $ppt-heading-weight !default;
+$presentation-heading-text-transform: none !default;
+$presentation-heading-text-shadow: none !default;
+$presentation-line-height: 1.28 !default;
+$code-block-font-size: 0.64em !default;
+$code-inline-bg: $ppt-inline-code-background !default;
+$code-inline-color: $ppt-inline-code-color !default;
+$code-block-bg: $ppt-code-block-background !default;
+$code-block-border-color: $ppt-border-color !default;
+
+/*-- scss:rules --*/
+
+:root {
+  --ppt-body-font: #{$ppt-body-font};
+  --ppt-heading-font: #{$ppt-heading-font};
+  --ppt-mono-font: #{$ppt-mono-font};
+  --ppt-heading-weight: #{$ppt-heading-weight};
+  --ppt-root-font-size: #{$ppt-root-font-size};
+  --ppt-heading-color: #{$ppt-heading-color};
+  --ppt-body-color: #{$ppt-body-color};
+  --ppt-accent: #{$ppt-accent-color};
+  --ppt-muted: #{$ppt-muted-color};
+  --ppt-slide-bg: #{$ppt-slide-background};
+  --ppt-border: #{$ppt-border-color};
+  --ppt-surface: #{$ppt-surface-color};
+  --ppt-blockquote-bg: #{$ppt-blockquote-background};
+  --ppt-table-header-bg: #{$ppt-table-header-background};
+  --ppt-table-stripe-bg: var(--ppt-surface);
+  --ppt-inline-code-bg: #{$ppt-inline-code-background};
+  --ppt-inline-code-color: var(--ppt-heading-color);
+  --ppt-code-block-bg: #{$ppt-code-block-background};
+  --ppt-content-box-bg: var(--ppt-surface);
+  --ppt-section-bg: #{$ppt-section-background};
+  --ppt-section-text: #{$ppt-section-text-color};
+  --ppt-section-muted: #{$ppt-section-muted-color};
+  /* Legacy names remain aliases for existing project overrides. */
+  --ppt-background-message-fg: #{$ppt-background-message-foreground};
+  --ppt-background-message-bg: #{$ppt-background-message-background};
+  --ppt-background-message-text-color: var(--ppt-background-message-fg);
+  --ppt-background-message-text-bg: var(--ppt-background-message-bg);
+  --ppt-transparent: #{$ppt-transparent-color};
+  --ppt-background-image-overlay: #{$ppt-background-image-overlay};
+  --ppt-title-accent: var(--ppt-accent);
+  --ppt-statement-accent: var(--ppt-accent);
+  --ppt-title-border-width: #{$ppt-title-border-width};
+  --ppt-statement-border-width: #{$ppt-statement-border-width};
+  --ppt-debug: #{$ppt-debug-color};
+  --ppt-debug-title-bg: #{$ppt-debug-title-background};
+  --ppt-debug-title-outline: #{$ppt-debug-title-outline};
+  --ppt-debug-content-bg: #{$ppt-debug-content-background};
+  --ppt-debug-content-outline: #{$ppt-debug-content-outline};
+  --ppt-radius: #{$ppt-border-radius};
+}
+
+.reveal {
+  color: var(--ppt-body-color);
+  font-family: var(--ppt-body-font);
+  font-size: var(--ppt-root-font-size);
+  font-weight: 400;
+  text-align: left;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  color: var(--ppt-body-color);
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: var(--ppt-heading-color);
+  font-family: var(--ppt-heading-font);
+  font-weight: var(--ppt-heading-weight);
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+  text-align: left;
+  text-transform: none;
+}
+
+.reveal h1 {
+  font-size: 1.95em;
+}
+
+.reveal h2 {
+  font-size: 1.42em;
+}
+
+.reveal h3 {
+  font-size: 0.88em;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.45em;
+}
+
+.reveal h4 {
+  font-size: 0.72em;
+  margin: 0 0 0.35em;
+}
+
+.reveal .ppt-subheading {
+  color: var(--ppt-heading-color);
+  font-family: var(--ppt-heading-font);
+  font-size: 0.88em;
+  font-weight: var(--ppt-heading-weight);
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  margin: 0 0 0.45em;
+}
+
+.reveal p,
+.reveal ul,
+.reveal ol,
+.reveal table,
+.reveal pre,
+.reveal blockquote {
+  margin-top: 0;
+}
+
+.reveal p {
+  margin-bottom: 0.62em;
+}
+
+.reveal ul,
+.reveal ol {
+  display: block;
+  margin: 0.08em 0 0.55em 1.05em;
+}
+
+.reveal li {
+  margin: 0.2em 0;
+  padding-left: 0.14em;
+}
+
+.reveal li::marker {
+  color: var(--ppt-accent);
+}
+
+.reveal a {
+  color: var(--ppt-accent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+.reveal strong {
+  color: var(--ppt-heading-color);
+  font-weight: 650;
+}
+
+/* Quarto scales Reveal.js callouts to 70% by default. Keep callout text at
+   the same size as the surrounding slide content. */
+.reveal .slides section div.callout {
+  font-size: 1em;
+
+  h1 {
+    font-size: var(--r-heading1-size);
+  }
+
+  h2 {
+    font-size: var(--r-heading2-size);
+  }
+
+  h3 {
+    font-size: var(--r-heading3-size);
+  }
+}
+
+.reveal blockquote {
+  background: var(--ppt-blockquote-bg);
+  border-left: 0.14em solid var(--ppt-accent);
+  box-shadow: none;
+  color: var(--ppt-body-color);
+  font-style: normal;
+  padding: 0.55em 0.75em;
+  width: auto;
+}
+
+.reveal table {
+  border-collapse: collapse;
+  font-size: 0.67em;
+  margin: 0;
+  width: 100%;
+}
+
+.reveal table th,
+.reveal table td {
+  border-bottom: 1px solid var(--ppt-border);
+  padding: 0.46em 0.58em;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.reveal table th {
+  background: var(--ppt-table-header-bg);
+  color: var(--ppt-heading-color);
+  font-weight: 650;
+}
+
+.reveal table tbody tr:nth-child(even) {
+  background: var(--ppt-table-stripe-bg);
+}
+
+.reveal code {
+  font-family: var(--ppt-mono-font);
+}
+
+.reveal :not(pre) > code {
+  background: var(--ppt-inline-code-bg);
+  border-radius: 0.2em;
+  color: var(--ppt-inline-code-color);
+  padding: 0.06em 0.22em;
+}
+
+.reveal pre {
+  border: 1px solid var(--ppt-border);
+  border-radius: calc(var(--ppt-radius) * 0.7);
+  box-shadow: none;
+  font-size: 0.59em;
+  line-height: 1.34;
+  margin-bottom: 0.45em;
+  width: 100%;
+}
+
+.reveal pre code {
+  max-height: none;
+  padding: 0.7em 0.85em;
+}
+
+.reveal .sourceCode {
+  margin-top: 0;
+}
+
+.reveal .MathJax_Display,
+.reveal mjx-container[display="true"] {
+  margin: 0.55em 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Reveal limits media elements to 95%, which leaves the absolutely positioned
+   Video.js tech element short of its player on the right and bottom. */
+.reveal .video-js .vjs-tech {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.reveal.reveal .slide-number {
+  background: var(--ppt-transparent);
+  bottom: 18px;
+  color: var(--ppt-muted);
+  font-family: var(--ppt-body-font);
+  font-size: 18px;
+  right: var(--ppt-pad-x);
+}
+
+.reveal.reveal .footer {
+  bottom: 18px;
+  color: var(--ppt-muted);
+  font-family: var(--ppt-body-font);
+  font-size: 18px;
+  left: var(--ppt-pad-x);
+  text-align: left;
+  width: auto;
+}
+
+.reveal .progress {
+  color: var(--ppt-accent);
+  height: 4px;
+}
+
+.reveal .controls {
+  color: var(--ppt-accent);
+}

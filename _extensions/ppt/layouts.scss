@@ -1,0 +1,784 @@
+/*-- scss:defaults --*/
+
+$ppt-pad-x: 72px !default;
+$ppt-pad-y: 48px !default;
+$ppt-title-height: 74px !default;
+$ppt-title-gap: 24px !default;
+$ppt-column-gap: 42px !default;
+$ppt-footer-height: 42px !default;
+$ppt-figure-caption-gap: 0.28em !default;
+$ppt-figure-caption-size: 0.52em !default;
+$ppt-background-message-size: 1.95em !default;
+$ppt-background-message-max-width: 78% !default;
+$ppt-background-message-padding: 0.2em 0.34em !default;
+$ppt-callout-border-width: 1px !default;
+$ppt-callout-line-width: 2px !default;
+$ppt-callout-font-size: 0.62em !default;
+$ppt-callout-padding: 0.5em 0.65em !default;
+
+/*-- scss:rules --*/
+
+:root {
+  --ppt-pad-x: #{$ppt-pad-x};
+  --ppt-pad-y: #{$ppt-pad-y};
+  --ppt-title-height: #{$ppt-title-height};
+  --ppt-title-gap: #{$ppt-title-gap};
+  --ppt-column-gap: #{$ppt-column-gap};
+  --ppt-footer-height: #{$ppt-footer-height};
+  --ppt-figure-caption-gap: #{$ppt-figure-caption-gap};
+  --ppt-figure-caption-size: #{$ppt-figure-caption-size};
+  --ppt-background-message-size: #{$ppt-background-message-size};
+  --ppt-background-message-max-width: #{$ppt-background-message-max-width};
+  --ppt-background-message-padding: #{$ppt-background-message-padding};
+  --ppt-content-height: calc(
+    100% - var(--ppt-title-height) - var(--ppt-title-gap)
+  );
+
+  /* Positioned callouts (.ppt-callout) */
+  --ppt-callout-background: var(--ppt-surface);
+  --ppt-callout-color: var(--ppt-body-color);
+  --ppt-callout-border-color: var(--ppt-accent);
+  --ppt-callout-line-color: var(--ppt-accent);
+  --ppt-callout-border-width: #{$ppt-callout-border-width};
+  --ppt-callout-line-width: #{$ppt-callout-line-width};
+  --ppt-callout-radius: var(--ppt-radius);
+  --ppt-callout-font-size: #{$ppt-callout-font-size};
+  --ppt-callout-padding: #{$ppt-callout-padding};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Level-1 headings create an unclassed Reveal stack wrapper. Style the
+   actual slide nodes at either depth, while retaining the document title. */
+.reveal .slides > section.quarto-title-block,
+.reveal .slides section.slide {
+  background: var(--ppt-slide-bg);
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--ppt-pad-y) var(--ppt-pad-x)
+    calc(var(--ppt-pad-y) + var(--ppt-footer-height));
+  text-align: left;
+  top: 0 !important;
+}
+
+.reveal .slides section.slide.no-footer {
+  padding-bottom: var(--ppt-pad-y);
+}
+
+.reveal .slides section > h2:first-child {
+  /* Keep normal inline flow so spaces around inline MathML survive. */
+  display: block;
+  height: var(--ppt-title-height);
+  margin: 0 0 var(--ppt-title-gap);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.reveal .slides section > .slide-content,
+.reveal .slides section > .ppt-columns,
+.reveal .slides section > .layout-image,
+.reveal .slides section > .layout-text-image,
+.reveal .slides section > .layout-image-text,
+.reveal .slides section > .layout-two-boxes,
+.reveal .slides section > .layout-full-figure,
+.reveal .slides section > .layout-statement,
+.reveal .slides section > .technical-content {
+  height: var(--ppt-content-height);
+  min-height: 0;
+  width: 100%;
+}
+
+.slide-content {
+  align-content: start;
+  display: grid;
+}
+
+.ppt-columns,
+.layout-text-image,
+.layout-image-text,
+.layout-two-boxes {
+  align-items: stretch;
+  display: grid;
+  gap: var(--ppt-column-gap);
+  min-height: 0;
+}
+
+.ppt-columns {
+  grid-template-columns: var(--ppt-left, 1fr) var(--ppt-right, 1fr);
+}
+
+.ppt-column,
+.layout-text,
+.layout-image,
+.content-box {
+  min-height: 0;
+  min-width: 0;
+}
+
+.ppt-column {
+  align-content: start;
+  display: grid;
+}
+
+.ratio-33-67 {
+  --ppt-left: 1fr;
+  --ppt-right: 2fr;
+}
+
+.ratio-40-60 {
+  --ppt-left: 2fr;
+  --ppt-right: 3fr;
+}
+
+.ratio-60-40 {
+  --ppt-left: 3fr;
+  --ppt-right: 2fr;
+}
+
+.ratio-67-33 {
+  --ppt-left: 2fr;
+  --ppt-right: 1fr;
+}
+
+.layout-text-image {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.layout-image-text {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.layout-text,
+.layout-image {
+  align-content: start;
+  display: grid;
+}
+
+.layout-image,
+.layout-full-figure,
+.fit-image:not(img),
+.cover-image:not(img) {
+  align-content: stretch;
+  align-items: stretch;
+  display: grid;
+  gap: var(--ppt-figure-caption-gap);
+  grid-auto-rows: auto;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: stretch;
+  min-height: 0;
+  min-width: 0;
+}
+
+/*
+Quarto wraps captioned Markdown images in .quarto-figure > figure > p.
+Constrain every wrapper so the image uses the bounded first row and an
+optional caption uses the auto-sized second row. The utility containers use
+the same hierarchy when .fit-image or .cover-image is applied to a div.
+*/
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > :is(.quarto-figure, figure, p) {
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > :is(.quarto-figure, figure) {
+  height: 100%;
+}
+
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > .quarto-figure
+  > figure,
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > figure {
+  display: grid;
+  gap: var(--ppt-figure-caption-gap);
+  grid-auto-rows: auto;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > p,
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  figure
+  > p {
+  align-items: center;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+/*
+Executable figures have extra .cell and .cell-output wrappers between the
+layout container and Quarto's figure markup. Carry the bounded layout height
+through those wrappers so generated images shrink to the available space in
+the same way as Markdown images.
+*/
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > .cell,
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > .cell
+  > .cell-output,
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > .cell
+  > .cell-output
+  > :only-child {
+  height: 100%;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > .cell
+  > .cell-output
+  > :only-child
+  > figure {
+  display: grid;
+  gap: var(--ppt-figure-caption-gap);
+  grid-auto-rows: auto;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > .cell
+  > .cell-output
+  > :only-child
+  > figure
+  > :is(div:first-child, p:first-child) {
+  align-items: center;
+  display: grid;
+  height: 100%;
+  justify-items: center;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.layout-image img,
+.layout-full-figure img,
+.fit-image img,
+img.fit-image,
+.cover-image img,
+img.cover-image {
+  display: block;
+  height: 100%;
+  margin: 0 auto;
+  max-height: 100%;
+  max-width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  width: 100%;
+}
+
+.cover-image img,
+img.cover-image {
+  object-fit: cover;
+}
+
+.layout-image img,
+.layout-full-figure img {
+  border-radius: var(--ppt-radius);
+}
+
+/*
+.layout-image is also used for swap-in-place animation frames: several
+::: {.fragment} blocks, each wrapping one same-size image, as direct
+children. Without this rule each fragment would land in its own implicit
+grid row (via grid-auto-rows above) and pile up instead of replacing the
+previous frame. This only targets direct .fragment children, so it doesn't
+touch the single-image + .figure-caption row-split case above.
+*/
+.layout-image > .fragment {
+  grid-column: 1;
+  grid-row: 1;
+  height: 100%;
+  width: 100%;
+}
+
+.layout-image > .fragment .quarto-figure,
+.layout-image > .fragment figure,
+.layout-image > .fragment p {
+  height: 100%;
+  margin: 0;
+  width: 100%;
+}
+
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  figcaption,
+:is(
+    .layout-image,
+    .layout-full-figure,
+    .fit-image:not(img),
+    .cover-image:not(img)
+  )
+  > .figure-caption {
+  color: var(--ppt-muted);
+  font-size: var(--ppt-figure-caption-size);
+  line-height: 1.2;
+  margin: 0;
+  text-align: center;
+}
+
+.layout-two-boxes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Opt-in: boxes only as tall as their content, leaving room for text below. */
+.reveal .slides section > .layout-two-boxes.auto-height {
+  height: auto;
+  margin-bottom: 0.6em;
+}
+
+.content-box {
+  background: var(--ppt-content-box-bg);
+  border: 1px solid var(--ppt-border);
+  border-radius: var(--ppt-radius);
+  padding: 0.78em 0.9em;
+}
+
+.content-box > :last-child {
+  margin-bottom: 0;
+}
+
+.figure-caption {
+  color: var(--ppt-muted);
+  font-size: var(--ppt-figure-caption-size);
+  line-height: 1.2;
+  margin: 0;
+  text-align: center;
+}
+
+.layout-statement {
+  align-items: center;
+  display: flex;
+}
+
+.statement {
+  border-left: var(--ppt-statement-border-width) solid
+    var(--ppt-statement-accent);
+  color: var(--ppt-heading-color);
+  font-family: var(--ppt-heading-font);
+  font-size: 1.38em;
+  font-weight: 550;
+  line-height: 1.18;
+  margin: 0;
+  max-width: 90%;
+  padding: 0.35em 0 0.35em 0.72em;
+}
+
+/* Pandoc emits level-1 headings as title-slide.slide.level1 sections. */
+.reveal .slides section.level1 {
+  background: var(--ppt-section-bg);
+  color: var(--ppt-section-text);
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: var(--ppt-pad-y);
+}
+
+.reveal .slides section.level1 > h1:first-child {
+  color: var(--ppt-section-text);
+  font-size: 1.85em;
+  height: auto;
+  margin: 0;
+  max-width: 78%;
+}
+
+.reveal .slides section.level1 > p {
+  color: var(--ppt-section-muted);
+  font-size: 0.72em;
+  margin: 0.55em 0 0;
+  max-width: 62%;
+}
+
+/*
+Reveal creates a separate background element for every slide. Keep the solid
+slide surfaces on that layer as well as on the content section: the background
+layer is what Reveal carries into its paged PDF view, so this prevents browser
+printing from dropping section-divider colors.
+*/
+.reveal .slide-background {
+  background-color: var(--ppt-slide-bg);
+}
+
+.reveal .slide-background.level1 {
+  background-color: var(--ppt-section-bg);
+}
+
+/* Preserve the normal title/content layout while allowing Reveal's managed
+   per-slide background image or color to show through the slide surface. */
+.reveal .slides section.slide.layout-background-image {
+  background: var(--ppt-background-image-overlay);
+}
+
+/* The Reveal-managed background image remains unobscured by the slide layer. */
+.reveal .slides section.slide.layout-background-message {
+  align-items: center;
+  background: var(--ppt-transparent);
+  color: var(--ppt-background-message-text-color);
+  display: grid !important;
+  justify-items: center;
+  padding: var(--ppt-pad-y) var(--ppt-pad-x);
+  text-align: center;
+}
+
+.reveal .slides section.layout-background-message > h2:first-child {
+  align-items: center;
+  background: var(--ppt-background-message-text-bg);
+  border-radius: var(--ppt-radius);
+  color: var(--ppt-background-message-text-color);
+  display: flex;
+  font-family: var(--ppt-heading-font);
+  font-size: var(--ppt-background-message-size);
+  font-weight: var(--ppt-heading-weight);
+  height: auto;
+  justify-content: center;
+  line-height: 1.08;
+  margin: 0;
+  max-width: var(--ppt-background-message-max-width);
+  padding: var(--ppt-background-message-padding);
+  text-align: center;
+  text-wrap: balance;
+  width: fit-content;
+}
+
+.reveal #title-slide {
+  align-items: flex-start;
+  background: var(--ppt-slide-bg);
+  border-left: var(--ppt-title-border-width) solid var(--ppt-title-accent);
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 108px;
+  padding-left: calc(108px - var(--ppt-title-border-width));
+  text-align: left;
+}
+
+.reveal #title-slide .title {
+  color: var(--ppt-heading-color);
+  font-size: 1.95em;
+  line-height: 1.03;
+  margin: 0 0 0.34em;
+  max-width: 78%;
+}
+
+.reveal #title-slide .subtitle {
+  color: var(--ppt-muted);
+  font-size: 0.78em;
+  font-weight: 400;
+  margin: 0 0 1.2em;
+  max-width: 72%;
+}
+
+.reveal #title-slide .quarto-title-author-name,
+.reveal #title-slide .date {
+  color: var(--ppt-body-color);
+  font-size: 0.58em;
+  margin: 0.16em 0;
+}
+
+.technical-content {
+  align-content: start;
+  display: grid;
+  gap: 0.35em;
+  min-height: 0;
+}
+
+.technical-content pre {
+  margin-bottom: 0;
+}
+
+.technical-content table {
+  font-size: 0.62em;
+}
+
+/* Positioned callouts: a full-slide overlay per .ppt-callout instance. The
+   wrapper never intercepts pointer events; only the box does, so slide
+   content outside the box (and links inside it) stay interactive. Paint
+   order (SVG line, then box) makes the box's opaque background hide the
+   segment of the line under it, so the visible line appears to start at
+   the box edge without any line-rectangle intersection math. */
+.ppt-callout-wrapper {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 6;
+}
+
+.ppt-callout-line-svg {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.ppt-callout-line {
+  stroke: var(--ppt-callout-line-color);
+  stroke-width: var(--ppt-callout-line-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.ppt-callout-box {
+  background: var(--ppt-callout-background);
+  border: var(--ppt-callout-border-width) solid var(--ppt-callout-border-color);
+  border-radius: var(--ppt-callout-radius);
+  box-sizing: border-box;
+  color: var(--ppt-callout-color);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--ppt-callout-font-size);
+  justify-content: center;
+  line-height: 1.22;
+  overflow: auto;
+  padding: var(--ppt-callout-padding);
+  pointer-events: auto;
+  position: absolute;
+  text-align: center;
+}
+
+.ppt-callout-box > :last-child {
+  margin-bottom: 0;
+}
+
+.compact {
+  line-height: 1.13;
+}
+
+.compact p,
+.compact li {
+  margin-bottom: 0.12em;
+  margin-top: 0.12em;
+}
+
+.compact pre {
+  font-size: 0.52em;
+}
+
+.small {
+  font-size: 0.72em;
+}
+
+.large {
+  font-size: 1.2em;
+}
+
+.align-top {
+  align-content: start !important;
+  align-items: start !important;
+}
+
+.align-center {
+  align-content: center !important;
+  align-items: center !important;
+}
+
+.align-bottom {
+  align-content: end !important;
+  align-items: end !important;
+}
+
+.full-height {
+  height: 100% !important;
+  min-height: 0;
+}
+
+.reveal .slides section.no-title > h2:first-child {
+  display: none;
+}
+
+.reveal .slides section.no-title > .slide-content,
+.reveal .slides section.no-title > .ppt-columns,
+.reveal .slides section.no-title > .layout-image,
+.reveal .slides section.no-title > .layout-text-image,
+.reveal .slides section.no-title > .layout-image-text,
+.reveal .slides section.no-title > .layout-two-boxes,
+.reveal .slides section.no-title > .layout-full-figure,
+.reveal .slides section.no-title > .layout-statement,
+.reveal .slides section.no-title > .technical-content {
+  height: calc(
+    var(--ppt-content-height) + var(--ppt-title-height) + var(--ppt-title-gap)
+  );
+}
+
+.reveal:has(.slides section.present.no-footer) .footer,
+.reveal:has(.slides section.present.layout-background-message) .footer,
+.reveal:has(.slides section.present.level1) .footer,
+.reveal:has(#title-slide.present) .footer {
+  display: none;
+}
+
+.reveal:has(.slides section.present.no-footer) .slide-number,
+.reveal:has(.slides section.present.layout-background-message) .slide-number,
+.reveal:has(.slides section.present.level1) .slide-number,
+.reveal:has(#title-slide.present) .slide-number {
+  display: none !important;
+}
+
+.reveal .slides section.debug-layout,
+.reveal.debug-layout .slides section {
+  outline: 3px dashed var(--ppt-debug);
+  outline-offset: -3px;
+}
+
+.reveal .slides section.debug-layout > h2,
+.reveal.debug-layout .slides section > h2 {
+  background: var(--ppt-debug-title-bg);
+  outline: 2px solid var(--ppt-debug-title-outline);
+}
+
+.reveal .slides section.debug-layout > :is(
+    .slide-content,
+    .ppt-columns,
+    .layout-image,
+    .layout-text-image,
+    .layout-image-text,
+    .layout-two-boxes,
+    .layout-full-figure,
+    .layout-statement,
+    .technical-content
+  ),
+.reveal.debug-layout .slides section > :is(
+    .slide-content,
+    .ppt-columns,
+    .layout-image,
+    .layout-text-image,
+    .layout-image-text,
+    .layout-two-boxes,
+    .layout-full-figure,
+    .layout-statement,
+    .technical-content
+  ) {
+  background: var(--ppt-debug-content-bg);
+  outline: 2px solid var(--ppt-debug-content-outline);
+}
+
+/* PDF export ------------------------------------------------------------ */
+
+/* Preserve authored colors even when the browser's default print settings
+   would otherwise economize on background graphics. */
+@media print {
+  html,
+  body,
+  .reveal {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Reveal's print view intentionally resets every section to
+   `padding: 0 !important`. Restore the slide-master geometry after that
+   reset; without these important declarations titles land in a page corner
+   and all content expands beyond its normal bounds. */
+html.reveal-print .reveal .slides section.slide {
+  height: 100% !important;
+  padding: var(--ppt-pad-y) var(--ppt-pad-x)
+    calc(var(--ppt-pad-y) + var(--ppt-footer-height)) !important;
+  top: 0 !important;
+}
+
+html.reveal-print .reveal .slides section.slide.no-footer,
+html.reveal-print .reveal .slides section.slide.level1 {
+  padding-bottom: var(--ppt-pad-y) !important;
+}
+
+/* Reveal also changes ordinary slide sections to block layout for printing.
+   Section dividers rely on flex centering, so opt that layout back in. */
+html.reveal-print .reveal .slides section.slide.level1 {
+  display: flex !important;
+}
+
+html.reveal-print .reveal .slides section.slide.layout-background-message {
+  padding: var(--ppt-pad-y) var(--ppt-pad-x) !important;
+}
+
+html.reveal-print .reveal #title-slide {
+  height: 100% !important;
+  padding: 72px 108px !important;
+  padding-left: calc(108px - var(--ppt-title-border-width)) !important;
+  top: 0 !important;
+}

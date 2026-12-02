@@ -1,0 +1,179 @@
+---
+title: "Presentation title"
+subtitle: "One slide for each layout in the ppt format"
+author: "Your Name"
+date: today
+format:
+  ppt-revealjs:
+    footer: "Presentation title · Your Name"
+---
+
+# Text layouts
+
+Level-1 headings make section dividers.
+
+## Title and content
+
+::: {.slide-content}
+
+- The title stays in the upper left
+- Content starts at the same height on every slide
+- Inline code such as `x = 1` and links such as [Quarto](https://quarto.org) follow the theme
+
+:::
+
+## Two columns
+
+:::: {.ppt-columns .ratio-60-40}
+
+::: {.ppt-column}
+
+### Left content
+
+Column proportions are set with `.ratio-60-40` and similar classes.
+
+:::
+
+::: {.ppt-column}
+
+### Right content
+
+- First point
+- Second point
+
+:::
+
+::::
+
+## Two boxes
+
+:::: {.layout-two-boxes}
+
+::: {.content-box}
+
+### Model A
+
+The boxes fill the content area.
+
+:::
+
+::: {.content-box}
+
+### Model B
+
+Add `.auto-height` to make them only as tall as their content.
+
+:::
+
+::::
+
+## Statement
+
+:::: {.layout-statement}
+
+::: {.statement}
+
+State the single idea the audience should remember.
+
+:::
+
+::::
+
+## Equations, code and tables
+
+::: {.technical-content}
+
+$$
+E = mc^2
+$$
+
+```python
+def energy(m, c=299_792_458):
+    return m * c**2
+```
+
+| Quantity | Symbol | Unit |
+|:--|:--|:--|
+| Energy | $E$ | J |
+| Mass | $m$ | kg |
+
+:::
+
+# Image layouts
+
+## Text and image
+
+:::: {.layout-text-image}
+
+::: {.layout-text}
+
+- Images are scaled to fit
+- Captions are optional
+- Use `.layout-image-text` to put the image first
+
+:::
+
+::: {.layout-image}
+
+![Optional caption](assets/example.svg)
+
+:::
+
+::::
+
+## Full figure
+
+::: {.layout-full-figure}
+
+![Optional caption](assets/example.svg)
+
+:::
+
+## Content over a background image {.layout-background-image background-image="assets/example.svg" style="--ppt-background-image-overlay: rgb(255 255 255 / 80%);"}
+
+::: {.slide-content}
+
+- The normal title and content layout still applies
+- A translucent overlay keeps the text readable
+
+:::
+
+## A central message {.layout-background-message background-image="assets/example.svg"}
+
+# Positioned callouts
+
+## A callout at fixed coordinates
+
+::: {.slide-content}
+
+Coordinates are percentages of the slide width and height.
+
+:::
+
+::: {.ppt-callout x="70" y="40" dx="24" dy="14" x2="40" y2="70"}
+The box is centered on `(x, y)` and the line ends at `(x2, y2)`.
+:::
+
+## A callout anchored to content
+
+::: {.slide-content}
+
+The line follows [this phrase]{data-ppt-anchor="anchor-demo"} when the slide is edited.
+
+:::
+
+::: {.ppt-callout x="70" y="65" dx="24" dy="14" target="anchor-demo"}
+Points at the phrase, not at a coordinate.
+:::
+
+## A callout offset from its anchor
+
+::: {.slide-content}
+
+Both the box and the line follow [this phrase]{data-ppt-anchor="offset-demo"}.
+
+:::
+
+::: {.ppt-callout .fragment dx="24" dy="12" target="offset-demo" relx="20" rely="30"}
+Placed with `relx` and `rely`, and shown as a fragment.
+:::
