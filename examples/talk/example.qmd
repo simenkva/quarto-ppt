@@ -1,0 +1,14 @@
+---
+title: "Talk"
+subtitle: "Serif text, condensed headings and a green accent"
+author: "Your Name"
+brand: _brand.yml
+format:
+  ppt-revealjs:
+    html-math-method: mathml
+    footer: "Talk · Your Name"
+    theme:
+      - custom.scss
+---
+
+{{< include ../_content.qmd >}}

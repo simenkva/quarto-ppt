@@ -1,0 +1,12 @@
+---
+title: "Paper"
+subtitle: "Warm background with a deep red accent"
+author: "Your Name"
+brand: _brand.yml
+format:
+  ppt-revealjs:
+    html-math-method: mathml
+    footer: "Paper · Your Name"
+---
+
+{{< include ../_content.qmd >}}

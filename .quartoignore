@@ -1,2 +1,6 @@
 README.md
 LICENSE*
+_quarto.yml
+examples/
+_site/
+.quarto/

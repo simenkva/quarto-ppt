@@ -1,0 +1,23 @@
+# Light text on a dark background.
+color:
+  palette:
+    night: "#12182B"
+    mist: "#E6EAF5"
+    amber: "#F2B84B"
+  background: night
+  foreground: mist
+  primary: amber
+
+typography:
+  fonts:
+    - family: Inter
+      source: bunny
+      weight: [400, 600, 700]
+    - family: JetBrains Mono
+      source: bunny
+  base: Inter
+  headings:
+    family: Inter
+    weight: 700
+    color: "#FFFFFF"
+  monospace: JetBrains Mono

@@ -1,26 +1,169 @@
+/*-- scss:functions --*/
+
+@function ppt-is-dark($color) {
+  @return (0.299 * red($color) + 0.587 * green($color) + 0.114 * blue($color)) <
+    140;
+}
+
+// Readable text color for a given background.
+@function ppt-text-on($color) {
+  @return if(ppt-is-dark($color), #ffffff, #20252b);
+}
+
+// Brand font sizes are usually relative (1rem = normal text size). On slides,
+// normal size is $normal; absolute sizes such as 36px are used as they are.
+@function ppt-font-size($size, $normal) {
+  @if unit($size) == "rem" or unit($size) == "em" {
+    @return quarto-math.div($size, 1 * if(unit($size) == "rem", 1rem, 1em)) *
+      $normal;
+  }
+  @if unit($size) == "%" {
+    @return quarto-math.div($size, 100%) * $normal;
+  }
+  @return $size;
+}
+
+// Quote a single brand family name (needed for names such as Source Serif 4)
+// and add fallbacks. Comma-separated stacks are used as they are.
+@function ppt-font-stack($family, $fallback) {
+  @if type-of($family) == "list" and list-separator($family) == comma {
+    @return $family;
+  }
+  @return join(("#{$family}",), $fallback, comma);
+}
+
 /*-- scss:defaults --*/
 
-$ppt-body-font: "Aptos", "Aptos Display", Arial, Helvetica, sans-serif !default;
-$ppt-heading-font: "Aptos Display", "Aptos", Arial, Helvetica, sans-serif !default;
-$ppt-mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !default;
+// Values from _brand.yml arrive here as Quarto's standard Sass variables
+// ($primary, $body-bg, $mainFont, ...), because _extension.yml lists "brand"
+// after this file. Each $ppt-* default uses the brand value if there is one.
+// If any main color is set, unset colors are derived from the main colors;
+// otherwise the extension's own palette applies.
+$ppt-derive-colors: variable-exists("primary") or variable-exists("body-bg") or
+  variable-exists("body-color") !default;
+
+$ppt-sans-fallback: (Arial, Helvetica, sans-serif) !default;
+$ppt-body-font: if(
+  variable-exists("mainFont"),
+  ppt-font-stack($mainFont, $ppt-sans-fallback),
+  ("Aptos", "Aptos Display", Arial, Helvetica, sans-serif)
+) !default;
+// A brand with only a base font uses it for headings too.
+$ppt-heading-font: if(
+  variable-exists("presentation-heading-font"),
+  ppt-font-stack($presentation-heading-font, $ppt-sans-fallback),
+  if(
+    variable-exists("mainFont"),
+    $ppt-body-font,
+    ("Aptos Display", "Aptos", Arial, Helvetica, sans-serif)
+  )
+) !default;
+$ppt-mono-font: if(
+  variable-exists("font-family-monospace"),
+  ppt-font-stack($font-family-monospace, (Consolas, Menlo, monospace)),
+  ("SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace)
+) !default;
 $ppt-math-font: "STIX Two Math", "Latin Modern Math", "Cambria Math", math !default;
-$ppt-heading-weight: 600 !default;
-$ppt-root-font-size: 38px !default;
-$ppt-heading-color: #17365d !default;
-$ppt-body-color: #20252b !default;
-$ppt-accent-color: #0f6cbd !default;
-$ppt-muted-color: #68717b !default;
-$ppt-slide-background: #ffffff !default;
-$ppt-border-color: #d6dde5 !default;
-$ppt-surface-color: #f8fafc !default;
-$ppt-blockquote-background: #f6f9fc !default;
-$ppt-table-header-background: #edf3f8 !default;
-$ppt-inline-code-background: #eef3f8 !default;
-$ppt-inline-code-color: $ppt-heading-color !default;
-$ppt-code-block-background: #f5f7fa !default;
-$ppt-section-background: #102a43 !default;
-$ppt-section-text-color: #ffffff !default;
-$ppt-section-muted-color: #cbd9e7 !default;
+$ppt-body-weight: if(
+  variable-exists("font-weight-base"),
+  $font-weight-base,
+  400
+) !default;
+$ppt-heading-weight: if(
+  variable-exists("presentation-heading-font-weight"),
+  $presentation-heading-font-weight,
+  600
+) !default;
+$ppt-heading-line-height: if(
+  variable-exists("presentation-heading-line-height"),
+  $presentation-heading-line-height,
+  1.08
+) !default;
+$ppt-root-font-size: if(
+  variable-exists("presentation-font-size-root"),
+  ppt-font-size($presentation-font-size-root, 38px),
+  38px
+) !default;
+
+// Main colors
+$ppt-slide-background: if(variable-exists("body-bg"), $body-bg, #ffffff) !default;
+$ppt-body-color: if(
+  variable-exists("body-color"),
+  $body-color,
+  ppt-text-on($ppt-slide-background)
+) !default;
+$ppt-accent-color: if(variable-exists("primary"), $primary, #0f6cbd) !default;
+$ppt-heading-color: if(
+  variable-exists("presentation-heading-color"),
+  $presentation-heading-color,
+  if($ppt-derive-colors, $ppt-body-color, #17365d)
+) !default;
+
+// Derived colors
+$ppt-muted-color: if(
+  $ppt-derive-colors,
+  mix($ppt-body-color, $ppt-slide-background, 60%),
+  #68717b
+) !default;
+$ppt-border-color: if(
+  $ppt-derive-colors,
+  mix($ppt-body-color, $ppt-slide-background, 16%),
+  #d6dde5
+) !default;
+$ppt-surface-color: if(
+  $ppt-derive-colors,
+  mix($ppt-accent-color, $ppt-slide-background, 10%),
+  #f8fafc
+) !default;
+$ppt-blockquote-background: if(
+  $ppt-derive-colors,
+  mix($ppt-accent-color, $ppt-slide-background, 5%),
+  #f6f9fc
+) !default;
+$ppt-table-header-background: if(
+  $ppt-derive-colors,
+  mix($ppt-accent-color, $ppt-slide-background, 18%),
+  #edf3f8
+) !default;
+$ppt-inline-code-background: if(
+  variable-exists("code-bg"),
+  $code-bg,
+  if(
+    $ppt-derive-colors,
+    mix($ppt-accent-color, $ppt-slide-background, 8%),
+    #eef3f8
+  )
+) !default;
+$ppt-inline-code-color: if(
+  variable-exists("code-color"),
+  $code-color,
+  $ppt-heading-color
+) !default;
+$ppt-code-block-background: if(
+  variable-exists("code-block-bg"),
+  $code-block-bg,
+  if(
+    $ppt-derive-colors,
+    mix($ppt-body-color, $ppt-slide-background, 4%),
+    #f5f7fa
+  )
+) !default;
+$ppt-section-background: if(
+  $ppt-derive-colors,
+  // Sections stand out: a dark accent on light decks, the accent on dark ones.
+  if(
+    ppt-is-dark($ppt-slide-background),
+    $ppt-accent-color,
+    mix(#000000, $ppt-accent-color, 40%)
+  ),
+  #102a43
+) !default;
+$ppt-section-text-color: ppt-text-on($ppt-section-background) !default;
+$ppt-section-muted-color: if(
+  $ppt-derive-colors,
+  mix($ppt-section-text-color, $ppt-section-background, 78%),
+  #cbd9e7
+) !default;
 $ppt-transparent-color: transparent !default;
 $ppt-background-image-overlay: $ppt-transparent-color !default;
 $ppt-background-message-text-color: #ffffff !default;
@@ -40,7 +183,8 @@ $ppt-statement-border-width: 0.18em !default;
 $body-bg: $ppt-slide-background !default;
 $body-color: $ppt-body-color !default;
 $link-color: $ppt-accent-color !default;
-$presentation-font-size-root: $ppt-root-font-size !default;
+// Replaces a relative brand size with the size in slide pixels.
+$presentation-font-size-root: $ppt-root-font-size;
 $presentation-font-family: $ppt-body-font !default;
 $presentation-heading-font: $ppt-heading-font !default;
 $presentation-heading-color: $ppt-heading-color !default;
@@ -57,11 +201,13 @@ $code-block-border-color: $ppt-border-color !default;
 /*-- scss:rules --*/
 
 :root {
-  --ppt-body-font: #{$ppt-body-font};
-  --ppt-heading-font: #{$ppt-heading-font};
-  --ppt-mono-font: #{$ppt-mono-font};
-  --ppt-math-font: #{$ppt-math-font};
+  --ppt-body-font: #{inspect($ppt-body-font)};
+  --ppt-heading-font: #{inspect($ppt-heading-font)};
+  --ppt-mono-font: #{inspect($ppt-mono-font)};
+  --ppt-math-font: #{inspect($ppt-math-font)};
+  --ppt-body-weight: #{$ppt-body-weight};
   --ppt-heading-weight: #{$ppt-heading-weight};
+  --ppt-heading-line-height: #{$ppt-heading-line-height};
   --ppt-root-font-size: #{$ppt-root-font-size};
   --ppt-heading-color: #{$ppt-heading-color};
   --ppt-body-color: #{$ppt-body-color};
@@ -72,23 +218,16 @@ $code-block-border-color: $ppt-border-color !default;
   --ppt-surface: #{$ppt-surface-color};
   --ppt-blockquote-bg: #{$ppt-blockquote-background};
   --ppt-table-header-bg: #{$ppt-table-header-background};
-  --ppt-table-stripe-bg: var(--ppt-surface);
   --ppt-inline-code-bg: #{$ppt-inline-code-background};
-  --ppt-inline-code-color: var(--ppt-heading-color);
   --ppt-code-block-bg: #{$ppt-code-block-background};
-  --ppt-content-box-bg: var(--ppt-surface);
   --ppt-section-bg: #{$ppt-section-background};
   --ppt-section-text: #{$ppt-section-text-color};
   --ppt-section-muted: #{$ppt-section-muted-color};
   /* Legacy names remain aliases for existing project overrides. */
   --ppt-background-message-fg: #{$ppt-background-message-foreground};
   --ppt-background-message-bg: #{$ppt-background-message-background};
-  --ppt-background-message-text-color: var(--ppt-background-message-fg);
-  --ppt-background-message-text-bg: var(--ppt-background-message-bg);
   --ppt-transparent: #{$ppt-transparent-color};
   --ppt-background-image-overlay: #{$ppt-background-image-overlay};
-  --ppt-title-accent: var(--ppt-accent);
-  --ppt-statement-accent: var(--ppt-accent);
   --ppt-title-border-width: #{$ppt-title-border-width};
   --ppt-statement-border-width: #{$ppt-statement-border-width};
   --ppt-debug: #{$ppt-debug-color};
@@ -99,11 +238,34 @@ $code-block-border-color: $ppt-border-color !default;
   --ppt-radius: #{$ppt-border-radius};
 }
 
+/* Properties that refer to other properties are set on .reveal, so that they
+   follow overrides made there (a reference on :root would already be resolved
+   to the default value). */
+.reveal {
+  /* Links follow the accent unless the brand sets a separate link color. */
+  --ppt-link-color: #{if(
+      $link-color == $ppt-accent-color,
+      var(--ppt-accent),
+      $link-color
+    )};
+  --ppt-table-stripe-bg: var(--ppt-surface);
+  --ppt-inline-code-color: #{if(
+      $ppt-inline-code-color == $ppt-heading-color,
+      var(--ppt-heading-color),
+      $ppt-inline-code-color
+    )};
+  --ppt-content-box-bg: var(--ppt-surface);
+  --ppt-background-message-text-color: var(--ppt-background-message-fg);
+  --ppt-background-message-text-bg: var(--ppt-background-message-bg);
+  --ppt-title-accent: var(--ppt-accent);
+  --ppt-statement-accent: var(--ppt-accent);
+}
+
 .reveal {
   color: var(--ppt-body-color);
   font-family: var(--ppt-body-font);
   font-size: var(--ppt-root-font-size);
-  font-weight: 400;
+  font-weight: var(--ppt-body-weight);
   text-align: left;
 }
 
@@ -123,7 +285,7 @@ $code-block-border-color: $ppt-border-color !default;
   font-family: var(--ppt-heading-font);
   font-weight: var(--ppt-heading-weight);
   letter-spacing: -0.018em;
-  line-height: 1.08;
+  line-height: var(--ppt-heading-line-height);
   text-align: left;
   text-transform: none;
 }
@@ -153,7 +315,7 @@ $code-block-border-color: $ppt-border-color !default;
   font-size: 0.88em;
   font-weight: var(--ppt-heading-weight);
   letter-spacing: -0.01em;
-  line-height: 1.08;
+  line-height: var(--ppt-heading-line-height);
   margin: 0 0 0.45em;
 }
 
@@ -186,7 +348,7 @@ $code-block-border-color: $ppt-border-color !default;
 }
 
 .reveal a {
-  color: var(--ppt-accent);
+  color: var(--ppt-link-color);
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.12em;
 }
@@ -197,15 +359,22 @@ $code-block-border-color: $ppt-border-color !default;
 }
 
 /* Reveal marks slides as light or dark and Quarto then sets fixed heading and
-   link colors. Use the theme's colors on light slides; dark slides keep
-   Quarto's light text. Match .slide only: the unclassed section around a
-   vertical stack can be marked light while a slide inside it is dark. */
-.reveal section.slide.has-light-background :is(h1, h2, h3, h4) {
+   link colors. Use the theme's colors on slides that match the theme (light,
+   or dark for a dark brand); the other kind keeps Quarto's contrasting text.
+   Match .slide only: the unclassed section around a vertical stack can be
+   marked light while a slide inside it is dark. */
+$ppt-own-slides: if(
+  ppt-is-dark($ppt-slide-background),
+  "has-dark-background",
+  "has-light-background"
+);
+
+.reveal section.slide.#{$ppt-own-slides} :is(h1, h2, h3, h4) {
   color: var(--ppt-heading-color);
 }
 
-.reveal section.slide.has-light-background a {
-  color: var(--ppt-accent);
+.reveal section.slide.#{$ppt-own-slides} a {
+  color: var(--ppt-link-color);
 }
 
 /* Quarto scales Reveal.js callouts to 70% by default. Keep callout text at
@@ -294,6 +463,18 @@ $code-block-border-color: $ppt-border-color !default;
 
 .reveal .sourceCode {
   margin-top: 0;
+}
+
+/* The <pre> draws the box. Without this, the highlighting theme's background
+   shows below it as a strip. */
+.reveal div.sourceCode {
+  background: var(--ppt-transparent);
+  border: 0;
+}
+
+.reveal pre.sourceCode,
+.reveal pre.sourceCode code {
+  background: var(--ppt-code-block-bg);
 }
 
 .reveal .MathJax_Display,

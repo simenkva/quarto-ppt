@@ -1,0 +1,59 @@
+# Section title
+
+A short line that introduces the next part.
+
+## Text and a callout
+
+:::: {.slide-content}
+
+- The accent color marks bullets, [links](https://quarto.org) and lines
+- **Bold text** and `inline code` follow the style
+- The wave function is [$\psi(x) = A \mathrm{e}^{\mathrm{i}kx}$]{data-ppt-anchor="wave"}
+
+::::
+
+::: {.ppt-callout dx="26" dy="14" target="wave" relx="22" rely="26"}
+Callouts use the same colors.
+:::
+
+## Two boxes
+
+:::: {.layout-two-boxes}
+
+::: {.content-box}
+
+### Code
+
+```python
+def energy(n, L=1.0):
+    """Particle in a box."""
+    return n**2 / (8 * L**2)
+```
+
+:::
+
+::: {.content-box}
+
+### Table
+
+| Level | Energy |
+|:--|:--|
+| $n = 1$ | 0.125 |
+| $n = 2$ | 0.500 |
+| $n = 3$ | 1.125 |
+
+:::
+
+::::
+
+## Statement
+
+:::: {.layout-statement}
+
+::: {.statement}
+
+State the single idea the audience should remember.
+
+:::
+
+::::

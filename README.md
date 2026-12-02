@@ -40,6 +40,7 @@ _extensions/ppt/
 ├── incremental-top.lua           # builds only the top level of a list
 ├── theme.scss                    # type, color, tables, code, equations
 └── layouts.scss                  # slide geometry, layouts, footer, utilities
+examples/                         # example styles based on _brand.yml
 template.qmd                      # one slide per layout; starting point and visual test
 assets/example.svg                # placeholder image used by the template
 ```
@@ -47,6 +48,62 @@ assets/example.svg                # placeholder image used by the template
 The format filter converts level-three headings inside layout regions into accessible, styled subheadings. This preserves convenient `###` Markdown while preventing Reveal from treating column and box headings as nested vertical slides.
 
 ## Customization
+
+### Fonts and colors with `_brand.yml`
+
+Fonts and colors are set with a standard [Quarto brand file](https://quarto.org/docs/authoring/brand.html). Put a file named `_brand.yml` next to your presentation, or in the project root, and it is used automatically:
+
+```yaml
+color:
+  background: "#FFFFFF"
+  foreground: "#222222"
+  primary: "#3EAF3E"
+
+typography:
+  fonts:
+    - family: Source Serif 4
+      source: google
+    - family: Roboto Condensed
+      source: google
+  base: Source Serif 4
+  headings:
+    family: Roboto Condensed
+    weight: 500
+```
+
+All settings are optional. These are used:
+
+| Brand setting | Effect |
+|:--|:--|
+| `color.primary` | Accent: bullets, links, lines, callouts, section slides |
+| `color.background`, `color.foreground` | Slide background and text |
+| `color.link` or `typography.link.color` | Links, if they should differ from the accent |
+| `typography.base` | Text font (`family`), `size`, `weight` and `line-height` |
+| `typography.headings` | Heading `family`, `weight`, `color` and `line-height` |
+| `typography.monospace` | Code font (`family`), `color` and `background-color` |
+| `logo` | Logo in the lower right corner |
+
+When a main color is set, the colors of boxes, tables, code, borders and section slides are derived from the main colors. Dark backgrounds work too. Without brand colors, the extension's own blue palette is used.
+
+A relative text size such as `1.1rem` is relative to the normal slide text size of 38px. A `line-height` chosen for a website is often too large for slides; leave it out to use the extension's own.
+
+Colors in `color.palette` can be used in `custom.scss` and in slides as `var(--brand-name)`.
+
+### Example styles
+
+The [examples](examples) directory has three styles. To use one, copy its `_brand.yml`, and for `talk` also `custom.scss`, next to your presentation.
+
+| Style | Description |
+|:--|:--|
+| [talk](examples/talk) | Serif text, condensed headings, green accent and violet callouts |
+| [midnight](examples/midnight) | Light text on a dark background; use it with `highlight-style: dracula` |
+| [paper](examples/paper) | Warm background with a deep red accent |
+
+![The talk, midnight and paper styles](examples/styles.png)
+
+### Other settings with `custom.scss`
+
+Spacing, sizes and the colors of individual elements are not part of the brand format. They are CSS custom properties that you can override in your own `custom.scss`, which takes precedence over the brand.
 
 Reusable SCSS defaults are declared with `!default`; commonly adjusted values are also exposed as CSS custom properties. The main properties are:
 
@@ -56,11 +113,14 @@ Reusable SCSS defaults are declared with `!default`; commonly adjusted values ar
   --ppt-heading-font: "Aptos Display", "Aptos", Arial, Helvetica, sans-serif;
   --ppt-mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --ppt-math-font: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; /* MathML only */
+  --ppt-body-weight: 400;
   --ppt-heading-weight: 600;
+  --ppt-heading-line-height: 1.08;
   --ppt-root-font-size: 38px;
   --ppt-heading-color: #17365d;
   --ppt-body-color: #20252b;
   --ppt-accent: #0f6cbd;
+  --ppt-link-color: var(--ppt-accent);
   --ppt-muted: #68717b;
   --ppt-slide-bg: #ffffff;
   --ppt-pad-x: 72px;
@@ -129,19 +189,38 @@ Quarto adds it to the extension's own SCSS files. The file must start its CSS ru
 }
 ```
 
-### Reproducible webfonts
+### Fonts for offline use
 
-System font names alone do not guarantee identical rendering on every device. To use the same fonts everywhere, place the font files in your project and define them with `@font-face` rules in a CSS file, for example `assets/fonts/fonts.css`:
+Fonts with `source: google` or `source: bunny` are loaded from the internet when the presentation is shown. To present offline, put the font files in your project and define them in a CSS file, for example `fonts/fonts.css`:
+
+```css
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("SourceSerif4-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+```
+
+Include the CSS file in the presentation:
 
 ```yaml
 format:
   ppt-revealjs:
-    css: assets/fonts/fonts.css
-    theme:
-      - custom.scss
+    css: fonts/fonts.css
 ```
 
-Then assign the family names to `--ppt-body-font`, `--ppt-heading-font`, and `--ppt-mono-font` in `custom.scss`. This works offline and avoids a runtime dependency on a font service. Keep the font license files with the bundled fonts. In a Quarto project, list the font directory under `project: resources:` so that it is copied to the output directory.
+Then use the family name in `_brand.yml`, without listing it under `fonts`:
+
+```yaml
+typography:
+  base: Source Serif 4
+```
+
+Do not use `source: file` in `_brand.yml` for this: with Reveal.js presentations, Quarto 1.9 does not resolve the font paths correctly. In a Quarto project, list the font directory under `project: resources:` so that it is copied to the output directory.
+
+Keep the font license files with the bundled fonts.
+
+Equations use their own font. With `html-math-method: mathml`, it is set by `--ppt-math-font`, and STIX Two Math is used if it is available; the `talk` style shows how to load it.
 
 ## Layouts
 
@@ -522,7 +601,7 @@ This avoids duplicating the number in the footer. Set `footer: false` globally, 
 
 1. Make a localized change in either `theme.scss` or `layouts.scss`.
 2. Add or update the smallest representative slide in `template.qmd`.
-3. Run `quarto preview template.qmd` from the repository root.
+3. Run `quarto preview template.qmd` from the repository root, or `quarto render` to also render the example styles.
 4. Inspect normal view and PDF/export view at 1600 × 900.
 5. Check titles, content bounds, images, equations, code, tables, fragments, notes, and footer behavior.
 6. Increase `version` in `_extension.yml` when publishing a change.

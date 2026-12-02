@@ -36,6 +36,10 @@ $ppt-callout-padding: 0.5em 0.65em !default;
     100% - var(--ppt-title-height) - var(--ppt-title-gap)
   );
 
+}
+
+/* Set on .reveal to follow overrides made there; see theme.scss. */
+.reveal {
   /* Positioned callouts (.ppt-callout) */
   --ppt-callout-background: var(--ppt-surface);
   --ppt-callout-color: var(--ppt-body-color);
@@ -855,6 +859,35 @@ printing from dropping section-divider colors.
 .reveal:has(.slides section.present.video-only) .slide-number,
 .reveal:has(.slides section.present.level1) .slide-number,
 .reveal:has(#title-slide.present) .slide-number {
+  display: none !important;
+}
+
+/* A logo (logo: in the document or brand) sits beside the slide number. */
+.reveal.reveal .slide-logo {
+  bottom: 10px;
+  height: auto;
+  margin: 0;
+  max-height: 36px;
+  right: calc(var(--ppt-pad-x) + 16px);
+}
+
+.reveal.reveal.has-logo .slide-number {
+  bottom: 18px;
+  right: 14px;
+  top: auto;
+}
+
+.reveal:has(
+    .slides
+      section.present:is(
+        .no-footer,
+        .layout-background-message,
+        [data-background-iframe],
+        .video-only,
+        .level1
+      )
+  )
+  .slide-logo {
   display: none !important;
 }
 

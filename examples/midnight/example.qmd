@@ -1,0 +1,13 @@
+---
+title: "Midnight"
+subtitle: "Light text on a dark background"
+author: "Your Name"
+brand: _brand.yml
+format:
+  ppt-revealjs:
+    html-math-method: mathml
+    footer: "Midnight · Your Name"
+    highlight-style: dracula
+---
+
+{{< include ../_content.qmd >}}

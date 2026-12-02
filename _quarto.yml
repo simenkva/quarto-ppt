@@ -1,0 +1,7 @@
+# Used only to render the template and the examples in this repository.
+project:
+  type: default
+  output-dir: _site
+  render:
+    - template.qmd
+    - "examples/*/example.qmd"

@@ -1,0 +1,29 @@
+# Serif text, condensed headings and a bright green accent.
+color:
+  palette:
+    green: "#3EAF3E"
+    violet: "#8B81FF"
+    lavender: "#BCB6FF"
+  background: "#FFFFFF"
+  foreground: "#000000"
+  primary: green
+
+typography:
+  fonts:
+    - family: STIX Two Text
+      source: bunny
+    - family: STIX Two Math
+      source: bunny
+      weight: 400
+      style: normal
+    - family: Roboto Condensed
+      source: bunny
+      weight: [500, 700]
+      style: normal
+    - family: IBM Plex Mono
+      source: bunny
+  base: STIX Two Text
+  headings:
+    family: Roboto Condensed
+    weight: 500
+  monospace: IBM Plex Mono
