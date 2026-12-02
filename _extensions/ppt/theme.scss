@@ -3,6 +3,7 @@
 $ppt-body-font: "Aptos", "Aptos Display", Arial, Helvetica, sans-serif !default;
 $ppt-heading-font: "Aptos Display", "Aptos", Arial, Helvetica, sans-serif !default;
 $ppt-mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !default;
+$ppt-math-font: "STIX Two Math", "Latin Modern Math", "Cambria Math", math !default;
 $ppt-heading-weight: 600 !default;
 $ppt-root-font-size: 38px !default;
 $ppt-heading-color: #17365d !default;
@@ -59,6 +60,7 @@ $code-block-border-color: $ppt-border-color !default;
   --ppt-body-font: #{$ppt-body-font};
   --ppt-heading-font: #{$ppt-heading-font};
   --ppt-mono-font: #{$ppt-mono-font};
+  --ppt-math-font: #{$ppt-math-font};
   --ppt-heading-weight: #{$ppt-heading-weight};
   --ppt-root-font-size: #{$ppt-root-font-size};
   --ppt-heading-color: #{$ppt-heading-color};
@@ -194,6 +196,18 @@ $code-block-border-color: $ppt-border-color !default;
   font-weight: 650;
 }
 
+/* Reveal marks slides as light or dark and Quarto then sets fixed heading and
+   link colors. Use the theme's colors on light slides; dark slides keep
+   Quarto's light text. Match .slide only: the unclassed section around a
+   vertical stack can be marked light while a slide inside it is dark. */
+.reveal section.slide.has-light-background :is(h1, h2, h3, h4) {
+  color: var(--ppt-heading-color);
+}
+
+.reveal section.slide.has-light-background a {
+  color: var(--ppt-accent);
+}
+
 /* Quarto scales Reveal.js callouts to 70% by default. Keep callout text at
    the same size as the surrounding slide content. */
 .reveal .slides section div.callout {
@@ -271,6 +285,11 @@ $code-block-border-color: $ppt-border-color !default;
 .reveal pre code {
   max-height: none;
   padding: 0.7em 0.85em;
+}
+
+/* Native MathML (html-math-method: mathml). */
+.reveal math {
+  font-family: var(--ppt-math-font);
 }
 
 .reveal .sourceCode {

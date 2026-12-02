@@ -11,6 +11,7 @@ $ppt-figure-caption-size: 0.52em !default;
 $ppt-background-message-size: 1.95em !default;
 $ppt-background-message-max-width: 78% !default;
 $ppt-background-message-padding: 0.2em 0.34em !default;
+$ppt-source-font-size: 0.42em !default;
 $ppt-callout-border-width: 1px !default;
 $ppt-callout-line-width: 2px !default;
 $ppt-callout-font-size: 0.62em !default;
@@ -30,6 +31,7 @@ $ppt-callout-padding: 0.5em 0.65em !default;
   --ppt-background-message-size: #{$ppt-background-message-size};
   --ppt-background-message-max-width: #{$ppt-background-message-max-width};
   --ppt-background-message-padding: #{$ppt-background-message-padding};
+  --ppt-source-font-size: #{$ppt-source-font-size};
   --ppt-content-height: calc(
     100% - var(--ppt-title-height) - var(--ppt-title-gap)
   );
@@ -350,6 +352,16 @@ img.cover-image {
 .cover-image img,
 img.cover-image {
   object-fit: cover;
+  object-position: var(--ppt-cover-position, 50% 50%);
+}
+
+/* Shift the crop to keep an off-center subject in view. */
+.focus-left {
+  --ppt-cover-position: 40% 50%;
+}
+
+.focus-right {
+  --ppt-cover-position: 60% 50%;
 }
 
 .layout-image img,
@@ -505,16 +517,15 @@ printing from dropping section-divider colors.
 }
 
 .reveal .slides section.layout-background-message > h2:first-child {
-  align-items: center;
   background: var(--ppt-background-message-text-bg);
   border-radius: var(--ppt-radius);
   color: var(--ppt-background-message-text-color);
-  display: flex;
+  /* Not flex: that would make each <strong> or <em> a separate flex item. */
+  display: block;
   font-family: var(--ppt-heading-font);
   font-size: var(--ppt-background-message-size);
   font-weight: var(--ppt-heading-weight);
   height: auto;
-  justify-content: center;
   line-height: 1.08;
   margin: 0;
   max-width: var(--ppt-background-message-max-width);
@@ -522,6 +533,12 @@ printing from dropping section-divider colors.
   text-align: center;
   text-wrap: balance;
   width: fit-content;
+}
+
+/* Bold text keeps the heading's own color on dark surfaces. */
+.reveal .slides section.level1 > :is(h1, p) strong,
+.reveal .slides section.layout-background-message > h2:first-child strong {
+  color: inherit;
 }
 
 .reveal #title-slide {
@@ -625,6 +642,143 @@ printing from dropping section-divider colors.
   margin-bottom: 0;
 }
 
+/* Embedded media -------------------------------------------------------- */
+
+/* A live web page in one column; a paragraph after it becomes the caption. */
+.reveal .ppt-column.iframe-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal .iframe-column iframe,
+.reveal .slides section.iframe-fill > iframe {
+  border: 1px solid var(--ppt-border);
+  border-radius: calc(var(--ppt-radius) * 0.5);
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+  max-height: none;
+  max-width: 100%;
+  width: 100%;
+}
+
+.reveal .iframe-column iframe {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.reveal .iframe-column > p {
+  color: var(--ppt-muted);
+  font-size: var(--ppt-figure-caption-size);
+  margin: 0.4em 0 0;
+  text-align: center;
+}
+
+/* An iframe placed directly on the slide fills the area below the title. */
+.reveal .slides section.iframe-fill > iframe {
+  height: var(--ppt-content-height);
+}
+
+/* The slide surface would hide Reveal's background iframe. Make it
+   transparent and let clicks through to the interactive page. */
+.reveal .slides section.slide[data-background-iframe] {
+  background: var(--ppt-transparent);
+  pointer-events: none;
+}
+
+/* A video that fills the content area, or with .video-only on the heading,
+   the complete slide. */
+.reveal .video-slide {
+  align-items: center;
+  display: flex;
+  height: var(--ppt-content-height);
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+}
+
+.reveal .slides section.slide.video-only {
+  padding: 0;
+}
+
+.reveal .slides section.slide.video-only > .video-slide {
+  height: 100%;
+}
+
+.reveal .video-slide .video-js {
+  aspect-ratio: auto;
+  background-color: var(--ppt-slide-bg);
+  height: 100% !important;
+  max-height: 100%;
+  max-width: 100%;
+  padding-top: 0 !important;
+  width: 100% !important;
+}
+
+.reveal .video-slide .vjs-tech {
+  background-color: var(--ppt-slide-bg);
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+/* Special-purpose columns ----------------------------------------------- */
+
+/* A code block that fills the column and scrolls; long lines wrap. */
+.reveal .ppt-column.source-column {
+  display: block;
+}
+
+.reveal .source-column .code-copy-outer-scaffold,
+.reveal .source-column div.sourceCode,
+.reveal .source-column pre {
+  height: 100%;
+  margin: 0;
+}
+
+.reveal .source-column pre {
+  box-sizing: border-box;
+  font-size: var(--ppt-source-font-size);
+  max-height: none;
+  overflow: auto;
+}
+
+.reveal .source-column pre code {
+  max-height: none;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* With line numbers, Pandoc shifts each line left by 4em. Indent wrapped
+   continuation lines by the same amount so they are not clipped. */
+.reveal .source-column pre.numberSource code > span {
+  padding-left: 4em;
+  text-indent: -4em;
+}
+
+.reveal .source-column pre.numberSource code > span > a:first-child::before {
+  text-indent: 0;
+}
+
+/* Logos or icons, stacked and centered; several can share a line. */
+.reveal .ppt-column.logo-column {
+  align-content: center;
+  gap: 1.5em;
+  justify-items: center;
+}
+
+.reveal .logo-column p {
+  margin: 0;
+  text-align: center;
+}
+
+.reveal .logo-column img {
+  height: auto;
+  margin: 0.25em 3%;
+  max-width: 85%;
+}
+
 .compact {
   line-height: 1.13;
 }
@@ -687,13 +841,18 @@ printing from dropping section-divider colors.
 
 .reveal:has(.slides section.present.no-footer) .footer,
 .reveal:has(.slides section.present.layout-background-message) .footer,
+.reveal:has(.slides section.present[data-background-iframe]) .footer,
+.reveal:has(.slides section.present.video-only) .footer,
 .reveal:has(.slides section.present.level1) .footer,
 .reveal:has(#title-slide.present) .footer {
-  display: none;
+  /* Quarto's support script sets an inline display value on the footer. */
+  display: none !important;
 }
 
 .reveal:has(.slides section.present.no-footer) .slide-number,
 .reveal:has(.slides section.present.layout-background-message) .slide-number,
+.reveal:has(.slides section.present[data-background-iframe]) .slide-number,
+.reveal:has(.slides section.present.video-only) .slide-number,
 .reveal:has(.slides section.present.level1) .slide-number,
 .reveal:has(#title-slide.present) .slide-number {
   display: none !important;
@@ -774,6 +933,10 @@ html.reveal-print .reveal .slides section.slide.level1 {
 
 html.reveal-print .reveal .slides section.slide.layout-background-message {
   padding: var(--ppt-pad-y) var(--ppt-pad-x) !important;
+}
+
+html.reveal-print .reveal .slides section.slide.video-only {
+  padding: 0 !important;
 }
 
 html.reveal-print .reveal #title-slide {

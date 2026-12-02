@@ -22,6 +22,21 @@ Level-1 headings make section dividers.
 
 :::
 
+## Lists built one point at a time
+
+:::: {.slide-content}
+
+::: {.incremental-top}
+
+- First point
+  - This detail appears together with the first point
+- Second point
+  - So does this one with the second
+
+:::
+
+::::
+
 ## Two columns
 
 :::: {.ppt-columns .ratio-60-40}
@@ -99,6 +114,56 @@ def energy(m, c=299_792_458):
 
 :::
 
+## Scrollable source code
+
+:::: {.ppt-columns}
+
+::: {.ppt-column .source-column}
+
+```python
+import numpy as np
+
+
+def simpson(f, a, b, n=100):
+    """Integrate f from a to b with Simpson's rule on n (even) intervals."""
+    if n % 2:
+        raise ValueError("n must be even")
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    return h / 3 * (y[0] + 4 * y[1:-1:2].sum() + 2 * y[2:-1:2].sum() + y[-1])
+
+
+def trapezoid(f, a, b, n=100):
+    """Integrate f from a to b with the trapezoidal rule on n intervals."""
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    return h * (y[0] / 2 + y[1:-1].sum() + y[-1] / 2)
+
+
+def midpoint(f, a, b, n=100):
+    """Integrate f from a to b with the midpoint rule on n intervals."""
+    h = (b - a) / n
+    x = a + h * (np.arange(n) + 0.5)
+    return h * f(x).sum()
+
+
+for rule in (simpson, trapezoid, midpoint):
+    print(rule.__name__, rule(np.sin, 0, np.pi))
+```
+
+:::
+
+::: {.ppt-column}
+
+- `.source-column` fills the column height
+- Long excerpts scroll, and long lines wrap
+
+:::
+
+::::
+
 # Image layouts
 
 ## Text and image
@@ -138,7 +203,55 @@ def energy(m, c=299_792_458):
 
 :::
 
-## A central message {.layout-background-message background-image="assets/example.svg"}
+## Cropped image
+
+:::: {.ppt-columns .ratio-67-33}
+
+::: {.ppt-column}
+
+- `.cover-image` fills the region and crops the image
+- `.focus-left` and `.focus-right` shift the crop
+
+:::
+
+::: {.cover-image .focus-right}
+
+![](assets/example.svg){fig-alt="Mountains under a yellow sun"}
+
+:::
+
+::::
+
+## A *central* message with **emphasis** {.layout-background-message background-image="assets/example.svg"}
+
+# Embedded web pages
+
+## A web page in a column
+
+:::: {.ppt-columns .ratio-40-60}
+
+::: {.ppt-column}
+
+- The page is live
+- A paragraph after the iframe becomes its caption
+
+:::
+
+::: {.ppt-column .iframe-column}
+
+<iframe src="https://quarto.org/" title="The Quarto website" loading="lazy"></iframe>
+
+[quarto.org](https://quarto.org/)
+
+:::
+
+::::
+
+## A web page below the title {.iframe-fill}
+
+<iframe src="https://quarto.org/" title="The Quarto website" loading="lazy"></iframe>
+
+## {background-iframe="https://quarto.org/" background-interactive="true"}
 
 # Positioned callouts
 

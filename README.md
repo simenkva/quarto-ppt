@@ -37,6 +37,7 @@ _extensions/ppt/
 ├── normalize-layout-headings.lua # prevents layout subheads becoming slides
 ├── ppt-callout.lua               # transforms .ppt-callout divs into positioned callouts
 ├── ppt-callout.js                # resolves target=/relx=/rely= anchor positions at runtime
+├── incremental-top.lua           # builds only the top level of a list
 ├── theme.scss                    # type, color, tables, code, equations
 └── layouts.scss                  # slide geometry, layouts, footer, utilities
 template.qmd                      # one slide per layout; starting point and visual test
@@ -54,6 +55,7 @@ Reusable SCSS defaults are declared with `!default`; commonly adjusted values ar
   --ppt-body-font: "Aptos", "Aptos Display", Arial, Helvetica, sans-serif;
   --ppt-heading-font: "Aptos Display", "Aptos", Arial, Helvetica, sans-serif;
   --ppt-mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --ppt-math-font: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; /* MathML only */
   --ppt-heading-weight: 600;
   --ppt-root-font-size: 38px;
   --ppt-heading-color: #17365d;
@@ -69,6 +71,7 @@ Reusable SCSS defaults are declared with `!default`; commonly adjusted values ar
   --ppt-footer-height: 42px;
   --ppt-figure-caption-gap: 0.28em;
   --ppt-figure-caption-size: 0.52em;
+  --ppt-source-font-size: 0.42em;
   --ppt-background-message-size: 1.95em;
   --ppt-background-message-max-width: 78%;
   --ppt-border: #d6dde5;
@@ -155,6 +158,9 @@ Then assign the family names to `--ppt-body-font`, `--ppt-heading-font`, and `--
 - `.layout-statement`: vertically centered `.statement` below the normal title.
 - Level-1 headings (`# Section title`): dark section breaks; footer and slide number are hidden.
 - `.technical-content`: compact region for equations, code, or tables.
+- `.source-column`: add to a `.ppt-column` holding one code block; the block fills the column and scrolls.
+- `.logo-column`: add to a `.ppt-column` holding logos or icons; they are stacked and centered.
+- `.iframe-column`, `.iframe-fill`, `.video-slide`, `.video-only`: see [Embedded web pages and videos](#embedded-web-pages-and-videos).
 - `#title-slide`: the automatically generated title slide is styled by the extension.
 
 A level-1 heading starts a horizontal Reveal section. The following level-2
@@ -246,6 +252,66 @@ readability box. The older `--ppt-background-message-fg` and
 automatically hides the footer and slide number. Reveal's background defaults
 already center the image and scale it with `cover`, so those attributes only
 need to be added when a slide should behave differently.
+
+### Embedded web pages and videos
+
+Add `.iframe-column` to a column to fill it with a live web page. A paragraph
+after the iframe becomes its caption:
+
+```markdown
+::: {.ppt-column .iframe-column}
+
+<iframe src="https://quarto.org/" loading="lazy"></iframe>
+
+[quarto.org](https://quarto.org/)
+
+:::
+```
+
+Add `.iframe-fill` to the slide heading to let an iframe fill the whole area
+below the title:
+
+```markdown
+## Slide title {.iframe-fill}
+
+<iframe src="https://quarto.org/" loading="lazy"></iframe>
+```
+
+For a page that covers the complete slide, use Reveal's background iframe. The
+footer and slide number are hidden, and clicks reach the page:
+
+```markdown
+## {background-iframe="https://quarto.org/" background-interactive="true"}
+```
+
+Some websites do not allow embedding and show an empty frame.
+
+Wrap a video in `.video-slide` to fit it to the content area. Add `.video-only`
+to an empty heading to use the complete slide:
+
+```markdown
+## {.video-only}
+
+::: {.video-slide}
+{{< video assets/movie.mp4 >}}
+:::
+```
+
+## Incremental lists
+
+Quarto's `.incremental` reveals every list item separately, including nested
+ones. Use `.incremental-top` to reveal only the top-level items one by one, each
+together with its sub-items:
+
+```markdown
+::: {.incremental-top}
+
+- First point
+  - Appears together with the first point
+- Second point
+
+:::
+```
 
 ## Positioned callouts
 
@@ -432,6 +498,7 @@ above.
 - `.full-height`: consume the available parent height.
 - `.fit-image`: contain an image without cropping.
 - `.cover-image`: fill a region and crop as needed.
+- `.focus-left`, `.focus-right`: shift the crop of a `.cover-image`. For other positions, set `--ppt-cover-position`, for example `style="--ppt-cover-position: 20% 50%;"`.
 - `.debug-layout`: outline the slide, title, and main content region.
 - `.no-title`: remove the title and give its height to the main layout.
 - `.no-footer`: hide both the footer and Reveal slide number on one slide.
