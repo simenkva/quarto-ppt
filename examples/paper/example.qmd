@@ -2,6 +2,8 @@
 title: "Paper"
 subtitle: "Warm background with a deep red accent"
 author: "Your Name"
+date: today
+date-format: "D MMMM YYYY"
 brand: _brand.yml
 format:
   ppt-revealjs:

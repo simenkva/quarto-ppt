@@ -2,6 +2,8 @@
 title: "Midnight"
 subtitle: "Light text on a dark background"
 author: "Your Name"
+date: today
+date-format: "D MMMM YYYY"
 brand: _brand.yml
 format:
   ppt-revealjs:

@@ -58,6 +58,8 @@ A level-1 heading makes a section slide, and a level-2 heading makes an ordinary
 ---
 title: "My presentation"
 author: "My name"
+date: today
+date-format: "D MMMM YYYY"
 format: ppt-revealjs
 ---
 

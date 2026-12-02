@@ -25,6 +25,9 @@ quarto add simenkva/quarto-ppt
 ```markdown
 ---
 title: "My presentation"
+author: "My name"
+date: today
+date-format: "D MMMM YYYY"
 format: ppt-revealjs
 ---
 

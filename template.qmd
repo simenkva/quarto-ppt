@@ -3,6 +3,7 @@ title: "Presentation title"
 subtitle: "One slide for each layout in the ppt format"
 author: "Your Name"
 date: today
+date-format: "D MMMM YYYY"
 format:
   ppt-revealjs:
     footer: "Presentation title · Your Name"

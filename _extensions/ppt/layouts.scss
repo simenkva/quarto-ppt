@@ -573,6 +573,25 @@ printing from dropping section-divider colors.
   max-width: 72%;
 }
 
+/* Quarto centers the authors and pads each one. Align them with the title,
+   and keep space only between authors. */
+.reveal #title-slide .quarto-title-authors {
+  flex-wrap: wrap;
+  gap: 0 1.2em;
+  justify-content: flex-start;
+}
+
+.reveal #title-slide .quarto-title-author {
+  padding: 0;
+}
+
+.reveal #title-slide .quarto-title-affiliation,
+.reveal #title-slide .quarto-title-author-email {
+  color: var(--ppt-muted);
+  font-size: 0.5em;
+  margin: 0 0 0.3em;
+}
+
 .reveal #title-slide .quarto-title-author-name,
 .reveal #title-slide .date {
   color: var(--ppt-body-color);

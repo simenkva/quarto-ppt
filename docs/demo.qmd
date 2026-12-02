@@ -1,6 +1,9 @@
 ---
 title: "Demo slides"
 subtitle: "The slides shown in the documentation"
+author: "Your Name"
+date: today
+date-format: "D MMMM YYYY"
 search: false
 format:
   ppt-revealjs:
