@@ -1,0 +1,55 @@
+---
+title: "Development"
+---
+
+The source code is on [GitHub](https://github.com/simenkva/quarto-ppt) under the MIT license. Please report problems and suggestions as [issues](https://github.com/simenkva/quarto-ppt/issues).
+
+## Files
+
+```text
+_extensions/ppt/
+├── _extension.yml                 format options and version
+├── theme.scss                     fonts, colors, tables and code
+├── layouts.scss                   slide geometry, layouts and footer
+├── normalize-layout-headings.lua  keeps ### headings in columns from becoming slides
+├── incremental-top.lua            lists shown one main point at a time
+├── ppt-callout.lua                turns .ppt-callout into a box and a line
+└── ppt-callout.js                 finds the target of a callout in the browser
+template.qmd                       start of a new presentation
+examples/                          example styles
+docs/                              this website
+```
+
+## Making a change
+
+1. Edit the files in `_extensions/ppt`.
+2. Run `quarto preview template.qmd` in the main folder and look at the slides.
+3. If you add or change a layout, update `template.qmd`, and `docs/demo.qmd` if the layout is shown on this website.
+4. Run `quarto render` to check the example styles as well.
+5. Increase `version` in `_extension.yml`.
+
+Colors should always come from the `--ppt-` properties, so that brand files keep working. Properties that refer to other properties belong on `.reveal` instead of `:root`. Otherwise they do not follow changes made in `custom.scss`.
+
+## Checking the layout
+
+Add `.debug-layout` to a heading to see the regions of a slide:
+
+{{< slide layout-regions >}}
+
+## This website
+
+Preview the website with:
+
+```{.bash filename="Terminal"}
+quarto preview docs
+```
+
+Before rendering, `docs/sync.ts` copies the extension, the template and the example styles into `docs`. If you change one of them during a preview, restart the preview.
+
+The slides on the website come from `docs/demo.qmd`. To show one with its source, write its identifier in a shortcode:
+
+```markdown
+{{{< slide two-columns >}}}
+```
+
+The website is published by GitHub Actions each time the `main` branch is updated.

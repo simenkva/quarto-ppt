@@ -1,0 +1,160 @@
+---
+title: "Reference"
+---
+
+## Layouts
+
+Use these on a block directly below the slide heading, for example `::: {.slide-content}`.
+
+| Class | Layout | Blocks inside |
+|:--|:--|:--|
+| `.slide-content` | [Title and content](text-layouts.qmd#title-and-content) | |
+| `.ppt-columns` | [Two columns](text-layouts.qmd#two-columns) | `.ppt-column` |
+| `.layout-two-boxes` | [Two boxes](text-layouts.qmd#two-boxes) | `.content-box` |
+| `.layout-statement` | [One statement](text-layouts.qmd#statement) | `.statement` |
+| `.technical-content` | [Equations, code and tables](text-layouts.qmd#equations-code-and-tables) | |
+| `.layout-text-image` | [Text, then image](images.qmd#text-and-image) | `.layout-text`, `.layout-image` |
+| `.layout-image-text` | [Image, then text](images.qmd#text-and-image) | `.layout-image`, `.layout-text` |
+| `.layout-full-figure` | [One large figure](images.qmd#full-figure) | |
+| `.video-slide` | [Video](media.qmd#videos) | |
+
+## Classes for headings
+
+Use these on the slide heading, for example `## Title {.no-footer}`.
+
+| Class | Effect |
+|:--|:--|
+| `.layout-background-image` | Shows a [background image or color](images.qmd#background-image) behind the content |
+| `.layout-background-message` | Shows the heading in the [center of an image](images.qmd#message-on-an-image) |
+| `.iframe-fill` | Fills the space below the title with a [web page](media.qmd#web-page-below-the-title) |
+| `.video-only` | Uses the whole slide for a [video](media.qmd#videos) |
+| `.no-title` | Hides the title and gives its space to the content |
+| `.no-footer` | Hides the footer and slide number |
+| `.debug-layout` | [Outlines the regions](development.qmd#checking-the-layout) of the slide |
+
+## Classes for columns
+
+Use these together with `.ppt-columns` or `.ppt-column`.
+
+| Class | Used with | Effect |
+|:--|:--|:--|
+| `.ratio-33-67`, `.ratio-40-60`, `.ratio-60-40`, `.ratio-67-33` | `.ppt-columns` | Sets the [column widths](text-layouts.qmd#column-widths) |
+| `.source-column` | `.ppt-column` | [Scrollable code](text-layouts.qmd#long-source-code) |
+| `.logo-column` | `.ppt-column` | [Stacked logos](images.qmd#logos) |
+| `.iframe-column` | `.ppt-column` | [Web page](media.qmd#web-page-in-a-column) with a caption |
+
+## Other classes
+
+| Class | Effect |
+|:--|:--|
+| `.auto-height` | Makes `.layout-two-boxes` [only as tall as needed](text-layouts.qmd#two-boxes) |
+| `.incremental-top` | Shows a list [one main point at a time](text-layouts.qmd#lists-in-steps) |
+| `.ppt-callout` | A [callout](callouts.qmd) with a line |
+| `.compact` | Reduces the spacing of text, lists and code |
+| `.small`, `.large` | Changes the text size |
+| `.align-top`, `.align-center`, `.align-bottom` | Moves the content of a layout or column vertically |
+| `.full-height` | Uses the full height of the surrounding block |
+| `.fit-image` | Scales an image to fit its region |
+| `.cover-image` | Fills the region and [crops the image](images.qmd#cropped-image) |
+| `.focus-left`, `.focus-right` | Shifts the crop of a `.cover-image` |
+
+## Brand file
+
+These settings in [`_brand.yml`](styling.qmd) are used. All are optional.
+
+| Setting | Effect |
+|:--|:--|
+| `color.primary` | Accent color |
+| `color.background`, `color.foreground` | Slide background and text |
+| `color.link` or `typography.link.color` | Links, if they should differ from the accent |
+| `typography.base` | Text: `family`, `size`, `weight`, `line-height` |
+| `typography.headings` | Headings: `family`, `weight`, `color`, `line-height` |
+| `typography.monospace` | Code: `family`, `color`, `background-color` |
+| `logo` | Logo in the lower right corner |
+
+## Settings
+
+Set these in [`custom.scss`](styling.qmd#other-settings). The defaults below apply when you do not use a brand file.
+
+### Text
+
+| Property | Default | Used for |
+|:--|:--|:--|
+| `--ppt-body-font` | Aptos, Arial | Text |
+| `--ppt-heading-font` | Aptos Display, Arial | Headings |
+| `--ppt-mono-font` | SFMono-Regular, Consolas, Menlo | Code |
+| `--ppt-math-font` | STIX Two Math, Latin Modern Math | Equations with MathML |
+| `--ppt-body-weight` | `400` | Text |
+| `--ppt-heading-weight` | `600` | Headings |
+| `--ppt-heading-line-height` | `1.08` | Headings |
+| `--ppt-root-font-size` | `38px` | Size of all text |
+| `--ppt-source-font-size` | `0.42em` | Code in `.source-column` |
+| `--ppt-figure-caption-size` | `0.52em` | Captions |
+
+### Colors
+
+| Property | Default | Used for |
+|:--|:--|:--|
+| `--ppt-accent` | `#0f6cbd` | Accent |
+| `--ppt-link-color` | Accent | Links |
+| `--ppt-heading-color` | `#17365d` | Headings and bold text |
+| `--ppt-body-color` | `#20252b` | Text |
+| `--ppt-muted` | `#68717b` | Captions, footer and subtitle |
+| `--ppt-slide-bg` | `#ffffff` | Slide background |
+| `--ppt-border` | `#d6dde5` | Borders |
+| `--ppt-surface` | `#f8fafc` | Boxes, callouts and striped table rows |
+| `--ppt-content-box-bg` | Same as `--ppt-surface` | Boxes |
+| `--ppt-table-stripe-bg` | Same as `--ppt-surface` | Every second table row |
+| `--ppt-table-header-bg` | `#edf3f8` | Table header |
+| `--ppt-blockquote-bg` | `#f6f9fc` | Quotes |
+| `--ppt-inline-code-bg` | `#eef3f8` | Code in text, background |
+| `--ppt-inline-code-color` | Heading color | Code in text |
+| `--ppt-code-block-bg` | `#f5f7fa` | Code blocks |
+| `--ppt-section-bg` | `#102a43` | Section slides, background |
+| `--ppt-section-text` | `#ffffff` | Section slides, heading |
+| `--ppt-section-muted` | `#cbd9e7` | Section slides, text |
+| `--ppt-title-accent` | Accent | Line on the title slide |
+| `--ppt-statement-accent` | Accent | Line next to a statement |
+
+### Spacing and lines
+
+Lengths in `px` refer to a slide of 1600 × 900 pixels.
+
+| Property | Default | Used for |
+|:--|:--|:--|
+| `--ppt-pad-x` | `72px` | Left and right margins |
+| `--ppt-pad-y` | `48px` | Top and bottom margins |
+| `--ppt-title-height` | `74px` | Height of the title |
+| `--ppt-title-gap` | `24px` | Space below the title |
+| `--ppt-column-gap` | `42px` | Space between columns |
+| `--ppt-footer-height` | `42px` | Space reserved for the footer |
+| `--ppt-figure-caption-gap` | `0.28em` | Space above captions |
+| `--ppt-radius` | `12px` | Rounded corners |
+| `--ppt-title-border-width` | `11px` | Line on the title slide |
+| `--ppt-statement-border-width` | `0.18em` | Line next to a statement |
+
+### Background images and messages
+
+| Property | Default | Used for |
+|:--|:--|:--|
+| `--ppt-background-image-overlay` | `transparent` | Color between image and text |
+| `--ppt-background-message-text-color` | `#ffffff` | Message text |
+| `--ppt-background-message-text-bg` | `transparent` | Background of the message text |
+| `--ppt-background-message-size` | `1.95em` | Message text size |
+| `--ppt-background-message-max-width` | `78%` | Largest width of the message |
+| `--ppt-background-message-padding` | `0.2em 0.34em` | Space around the message text |
+| `--ppt-cover-position` | `50% 50%` | Position of a `.cover-image` |
+
+### Callouts
+
+| Property | Default | Used for |
+|:--|:--|:--|
+| `--ppt-callout-background` | Same as `--ppt-surface` | Box background |
+| `--ppt-callout-color` | Text color | Text |
+| `--ppt-callout-border-color` | Accent | Box border |
+| `--ppt-callout-line-color` | Accent | Line |
+| `--ppt-callout-border-width` | `1px` | Box border |
+| `--ppt-callout-line-width` | `2px` | Line |
+| `--ppt-callout-radius` | Same as `--ppt-radius` | Rounded corners |
+| `--ppt-callout-font-size` | `0.62em` | Text size |
+| `--ppt-callout-padding` | `0.5em 0.65em` | Space around the text |

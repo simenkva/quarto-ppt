@@ -4,3 +4,5 @@ _quarto.yml
 examples/
 _site/
 .quarto/
+docs/
+.github/

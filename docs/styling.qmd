@@ -1,0 +1,168 @@
+---
+title: "Fonts and colors"
+---
+
+Fonts and colors are set in a [Quarto brand file](https://quarto.org/docs/authoring/brand.html). Create a file named `_brand.yml` next to your presentation, or in the main folder of your project. Quarto finds it automatically.
+
+## Colors
+
+Three colors are enough:
+
+```{.yaml filename="_brand.yml"}
+color:
+  background: "#FBF6EC"
+  foreground: "#2B2420"
+  primary: "#A63D2F"
+```
+
+`primary` is the accent color. It is used for bullets, links, lines and callouts. The colors of boxes, tables, code and section slides are derived from the three colors.
+
+For dark slides, choose a dark `background` and a light `foreground`. You probably also want a dark theme for code:
+
+```yaml
+format:
+  ppt-revealjs:
+    highlight-style: dracula
+```
+
+## Fonts
+
+List the fonts you want to load, and then say where to use them:
+
+```{.yaml filename="_brand.yml"}
+typography:
+  fonts:
+    - family: Source Serif 4
+      source: google
+    - family: Roboto Condensed
+      source: google
+      weight: [500, 700]
+  base: Source Serif 4
+  headings:
+    family: Roboto Condensed
+    weight: 500
+```
+
+The source can be `google` for [Google Fonts](https://fonts.google.com) or `bunny` for [Bunny Fonts](https://fonts.bunny.net).
+
+To make all text on the slides larger or smaller, set the size of the base font. `1rem` is the normal size, so `1.1rem` is 10% larger:
+
+```yaml
+typography:
+  base:
+    family: Source Serif 4
+    size: 1.1rem
+```
+
+::: {.callout-tip}
+If you share the brand file with a website, check its `line-height`. A value that suits a web page is often too large for slides. Without it, the slides use 1.28.
+:::
+
+### Presenting without internet
+
+Fonts from Google and Bunny are loaded when the presentation is shown. To present offline, keep the font files in your project and describe them in a CSS file:
+
+```{.css filename="fonts/fonts.css"}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("SourceSerif4-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+```
+
+Include the CSS file in the presentation:
+
+```yaml
+format:
+  ppt-revealjs:
+    css: fonts/fonts.css
+```
+
+In `_brand.yml`, use the name of the font without listing it under `fonts`:
+
+```{.yaml filename="_brand.yml"}
+typography:
+  base: Source Serif 4
+```
+
+In a Quarto project, also add the folder to `resources` in `_quarto.yml`, so that it is copied with the presentation:
+
+```{.yaml filename="_quarto.yml"}
+project:
+  resources:
+    - "fonts/**"
+```
+
+::: {.callout-warning}
+Do not use `source: file` in `_brand.yml`. With Reveal.js presentations, Quarto 1.9 does not find the font files.
+:::
+
+### Equations
+
+Equations use MathJax by default, which has its own font. To choose the font, switch to MathML:
+
+```yaml
+format:
+  ppt-revealjs:
+    html-math-method: mathml
+```
+
+STIX Two Math is then used if it is available. You can load it under `fonts` in `_brand.yml`, as the [talk style](examples.qmd#talk) does. To use another font, set `--ppt-math-font` in `custom.scss`.
+
+## Logo
+
+A logo in the brand file is shown in the lower right corner of ordinary slides:
+
+```{.yaml filename="_brand.yml"}
+logo:
+  medium: logo.svg
+```
+
+## Other settings
+
+Spacing, sizes and the colors of single elements are not part of the brand file. Set them in a file named `custom.scss`:
+
+```{.scss filename="custom.scss"}
+/*-- scss:rules --*/
+
+.reveal {
+  --ppt-pad-x: 90px;
+  --ppt-radius: 0;
+  --ppt-section-bg: #17365d;
+}
+```
+
+The first line is required. Add the file to the format:
+
+```yaml
+format:
+  ppt-revealjs:
+    theme:
+      - custom.scss
+```
+
+Settings in `custom.scss` take precedence over the brand file. See the [reference](reference.qmd#settings) for the full list.
+
+You can use colors from the palette in your brand file. A color named `violet` is available as `var(--brand-violet)`:
+
+```{.yaml filename="_brand.yml"}
+color:
+  palette:
+    violet: "#8B81FF"
+```
+
+```{.scss filename="custom.scss"}
+/*-- scss:rules --*/
+
+.reveal {
+  --ppt-callout-border-color: var(--brand-violet);
+}
+```
+
+### A single slide
+
+Many settings can also be changed for one slide:
+
+```markdown
+## Important {style="--ppt-heading-color: #a63d2f;"}
+```

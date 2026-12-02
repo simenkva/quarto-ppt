@@ -1,0 +1,36 @@
+/*-- scss:defaults --*/
+
+// Same colors as the extension's default palette.
+$primary: #0f6cbd;
+$body-color: #20252b;
+$headings-color: #17365d;
+$font-family-sans-serif: "Aptos", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+/*-- scss:rules --*/
+
+/* A live slide. The deck is laid out at its full 1600 x 900 size and scaled to
+   the column width by scale-decks.html, so it looks as it does when presented. */
+.deck {
+  aspect-ratio: 16 / 9;
+  border: 1px solid #d6dde5;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.deck iframe {
+  border: 0;
+  height: 900px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform-origin: 0 0;
+  width: 1600px;
+}
+
+.deck-link {
+  font-size: 0.85em;
+  margin: 0.35em 0 1.6em;
+  text-align: right;
+}

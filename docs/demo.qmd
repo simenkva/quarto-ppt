@@ -1,0 +1,369 @@
+---
+title: "Demo slides"
+subtitle: "The slides shown in the documentation"
+search: false
+format:
+  ppt-revealjs:
+    html-math-method: mathml
+    footer: "Footer text"
+---
+
+# Section title
+
+A short line that introduces the next part.
+
+## Title and content
+
+::: {.slide-content}
+
+- First point
+- Second point
+- Third point
+
+:::
+
+## Two columns
+
+:::: {.ppt-columns}
+
+::: {.ppt-column}
+
+### Left
+
+Text in the left column.
+
+:::
+
+::: {.ppt-column}
+
+### Right
+
+- First point
+- Second point
+
+:::
+
+::::
+
+## Wide left column
+
+:::: {.ppt-columns .ratio-67-33}
+
+::: {.ppt-column}
+
+This column takes two thirds of the width.
+
+:::
+
+::: {.ppt-column}
+
+This one takes the rest.
+
+:::
+
+::::
+
+## Two boxes
+
+:::: {.layout-two-boxes}
+
+::: {.content-box}
+
+### Model A
+
+The boxes fill the content area.
+
+:::
+
+::: {.content-box}
+
+### Model B
+
+They always have the same height.
+
+:::
+
+::::
+
+## Boxes with text below
+
+:::: {.layout-two-boxes .auto-height}
+
+::: {.content-box}
+
+### Model A
+
+Fast, but less accurate.
+
+:::
+
+::: {.content-box}
+
+### Model B
+
+Slow, but more accurate.
+
+:::
+
+::::
+
+Both models agree for small systems.
+
+## Main result
+
+:::: {.layout-statement}
+
+::: {.statement}
+
+State the single idea the audience should remember.
+
+:::
+
+::::
+
+## Equation, code and table
+
+::: {.technical-content}
+
+$$
+E_n = \frac{n^2 h^2}{8 m L^2}
+$$
+
+```python
+def energy(n, m, L, h=6.626e-34):
+    return n**2 * h**2 / (8 * m * L**2)
+```
+
+| Symbol | Meaning | Unit |
+|:--|:--|:--|
+| $L$ | Length of the box | m |
+| $m$ | Mass | kg |
+
+:::
+
+## Source code
+
+:::: {.ppt-columns}
+
+::: {.ppt-column .source-column}
+
+```python
+import numpy as np
+
+
+def simpson(f, a, b, n=100):
+    """Integrate f from a to b with Simpson's rule on n (even) intervals."""
+    if n % 2:
+        raise ValueError("n must be even")
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    return h / 3 * (y[0] + 4 * y[1:-1:2].sum() + 2 * y[2:-1:2].sum() + y[-1])
+
+
+def trapezoid(f, a, b, n=100):
+    """Integrate f from a to b with the trapezoidal rule on n intervals."""
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    return h * (y[0] / 2 + y[1:-1].sum() + y[-1] / 2)
+
+
+for rule in (simpson, trapezoid):
+    print(rule.__name__, rule(np.sin, 0, np.pi))
+```
+
+:::
+
+::: {.ppt-column}
+
+- The code block fills the column
+- Scroll to see the rest
+
+:::
+
+::::
+
+## Step by step
+
+::: {.incremental-top}
+
+- First point
+  - Appears together with the first point
+- Second point
+  - Appears together with the second point
+
+:::
+
+## Text and image
+
+:::: {.layout-text-image}
+
+::: {.layout-text}
+
+- First observation
+- Second observation
+
+:::
+
+::: {.layout-image}
+
+![Optional caption](assets/example.svg)
+
+:::
+
+::::
+
+## Image and text
+
+:::: {.layout-image-text}
+
+::: {.layout-image}
+
+![](assets/example.svg){fig-alt="Mountains under a yellow sun"}
+
+:::
+
+::: {.layout-text}
+
+- First observation
+- Second observation
+
+:::
+
+::::
+
+## Full figure
+
+::: {.layout-full-figure}
+
+![Optional caption](assets/example.svg)
+
+:::
+
+## Cropped image
+
+:::: {.ppt-columns .ratio-67-33}
+
+::: {.ppt-column}
+
+The image fills its column, and the sides are cut off.
+
+:::
+
+::: {.cover-image .focus-right}
+
+![](assets/example.svg){fig-alt="Mountains under a yellow sun"}
+
+:::
+
+::::
+
+## Logos
+
+:::: {.ppt-columns}
+
+::: {.ppt-column}
+
+Made with support from our partners.
+
+:::
+
+::: {.ppt-column .logo-column}
+
+![](assets/example.svg){width=40% fig-alt="First logo"} ![](assets/example.svg){width=40% fig-alt="Second logo"}
+
+![](assets/example.svg){width=60% fig-alt="Third logo"}
+
+:::
+
+::::
+
+## Background image {.layout-background-image background-image="assets/example.svg" style="--ppt-background-image-overlay: rgb(255 255 255 / 80%);"}
+
+::: {.slide-content}
+
+- The title and content stay in their usual places
+- The overlay keeps the text readable
+
+:::
+
+## A *central* message {.layout-background-message background-image="assets/example.svg"}
+
+## Web page in a column
+
+:::: {.ppt-columns .ratio-40-60}
+
+::: {.ppt-column}
+
+- The page is live
+- You can scroll and click in it
+
+:::
+
+::: {.ppt-column .iframe-column}
+
+<iframe src="https://quarto.org/" title="The Quarto website" loading="lazy"></iframe>
+
+[quarto.org](https://quarto.org/)
+
+:::
+
+::::
+
+## Web page below the title {.iframe-fill}
+
+<iframe src="https://quarto.org/" title="The Quarto website" loading="lazy"></iframe>
+
+## {#full-slide-web-page background-iframe="https://quarto.org/" background-interactive="true"}
+
+## Callout at coordinates
+
+::: {.layout-full-figure}
+
+![](assets/example.svg){fig-alt="Mountains under a yellow sun"}
+
+:::
+
+::: {.ppt-callout x="35" y="30" dx="24" dy="12" x2="63" y2="35"}
+This is the sun.
+:::
+
+## Callout on a phrase
+
+The energy is proportional to [$n^2$]{data-ppt-anchor="square"}, so the levels spread out.
+
+::: {.ppt-callout x="65" y="55" dx="26" dy="14" target="square"}
+The quantum number, $n = 1, 2, 3, \ldots$
+:::
+
+## Callout that follows a phrase
+
+The energy is proportional to [$n^2$]{data-ppt-anchor="follow"}, so the levels spread out.
+
+::: {.ppt-callout dx="26" dy="14" target="follow" relx="10" rely="30"}
+The quantum number, $n = 1, 2, 3, \ldots$
+:::
+
+## Callout as a fragment
+
+The energy is proportional to [$n^2$]{data-ppt-anchor="step"}, so the levels spread out.
+
+::: {.ppt-callout .fragment dx="26" dy="14" target="step" relx="10" rely="30"}
+The quantum number, $n = 1, 2, 3, \ldots$
+:::
+
+## Callout with its own colors
+
+::: {.ppt-callout x="50" y="45" dx="30" dy="16" style="--ppt-callout-background: #fff4e5; --ppt-callout-border-color: #d97706;"}
+A callout for warnings.
+:::
+
+## Layout regions {.debug-layout}
+
+::: {.slide-content}
+
+- The title region is red
+- The content region is blue
+
+:::

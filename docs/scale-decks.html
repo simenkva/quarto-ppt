@@ -1,0 +1,14 @@
+<script>
+// Scale each embedded deck from 1600px to the width of its frame.
+(function () {
+  const observer = new ResizeObserver(function (entries) {
+    for (const entry of entries) {
+      const frame = entry.target.querySelector("iframe");
+      frame.style.transform = "scale(" + entry.contentRect.width / 1600 + ")";
+    }
+  });
+  document.querySelectorAll(".deck").forEach(function (deck) {
+    observer.observe(deck);
+  });
+})();
+</script>

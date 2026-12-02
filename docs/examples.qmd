@@ -1,0 +1,74 @@
+---
+title: "Example styles"
+---
+
+Each style is a [brand file](styling.qmd) that you can copy and change. Save it as `_brand.yml` next to your presentation. Use the arrows to see more slides in each style.
+
+## Talk
+
+Serif text, condensed headings and a green accent.
+
+{{< deck examples/talk/example.html#/text-and-a-callout "The talk style" >}}
+
+::: {.panel-tabset}
+
+### `_brand.yml`
+
+```{.yaml filename="_brand.yml"}
+{{< include ../examples/talk/_brand.yml >}}
+```
+
+### `custom.scss`
+
+This file makes the callouts violet.
+
+```{.scss filename="custom.scss"}
+{{< include ../examples/talk/custom.scss >}}
+```
+
+### Format
+
+```yaml
+format:
+  ppt-revealjs:
+    html-math-method: mathml
+    theme:
+      - custom.scss
+```
+
+:::
+
+## Midnight
+
+Light text on a dark background, with an amber accent.
+
+{{< deck examples/midnight/example.html#/text-and-a-callout "The midnight style" >}}
+
+::: {.panel-tabset}
+
+### `_brand.yml`
+
+```{.yaml filename="_brand.yml"}
+{{< include ../examples/midnight/_brand.yml >}}
+```
+
+### Format
+
+```yaml
+format:
+  ppt-revealjs:
+    html-math-method: mathml
+    highlight-style: dracula
+```
+
+:::
+
+## Paper
+
+A warm background with a deep red accent.
+
+{{< deck examples/paper/example.html#/text-and-a-callout "The paper style" >}}
+
+```{.yaml filename="_brand.yml"}
+{{< include ../examples/paper/_brand.yml >}}
+```

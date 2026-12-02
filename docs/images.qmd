@@ -1,0 +1,75 @@
+---
+title: "Images"
+---
+
+Images are scaled to fit their region, so you do not need to set a size.
+
+## Text and image
+
+{{< slide text-and-image >}}
+
+Use `.layout-image-text` to put the image on the left:
+
+{{< slide image-and-text >}}
+
+## Captions and alternative text
+
+The text in square brackets is the caption. To leave out the caption but still describe the image for people who use a screen reader, use `fig-alt`:
+
+```markdown
+![Visible caption](image.png)
+
+![](image.png){fig-alt="Description of the image"}
+```
+
+## Full figure
+
+{{< slide full-figure >}}
+
+Figures from code cells work in the same way. Put the code cell inside `.layout-full-figure` or `.layout-image`.
+
+## Cropped image
+
+`.cover-image` fills the whole region and cuts off what does not fit.
+
+{{< slide cropped-image >}}
+
+Use `.focus-left` or `.focus-right` if the most important part of the image is not in the center. For full control, set the position yourself. The first number is horizontal and the second is vertical:
+
+```markdown
+::: {.cover-image style="--ppt-cover-position: 20% 50%;"}
+```
+
+## Logos
+
+Add `.logo-column` to a column to stack logos or icons. Images in the same paragraph are placed side by side.
+
+{{< slide logos >}}
+
+To show one logo on every slide, see [Logo](styling.qmd#logo).
+
+## Background image
+
+Add `.layout-background-image` to the slide heading to put an image behind the content. The overlay is a partly transparent color between the image and the text.
+
+{{< slide background-image >}}
+
+::: {.callout-note}
+The class is also needed for a background color. Without it, the normal slide background covers the color:
+
+```markdown
+## Dark slide {.layout-background-image background-color="#102a43"}
+```
+:::
+
+## Message on an image
+
+With `.layout-background-message`, the heading is shown in the center of the image.
+
+{{< slide a-central-message >}}
+
+If the text is hard to read, give it a background:
+
+```markdown
+## A message {.layout-background-message background-image="image.jpg" style="--ppt-background-message-text-bg: rgb(0 0 0 / 55%);"}
+```

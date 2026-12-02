@@ -1,0 +1,81 @@
+---
+title: "PPT Reveal"
+subtitle: "A PowerPoint-like Quarto format for Reveal.js presentations"
+toc: false
+---
+
+With the `ppt` format, you write slides in [Quarto](https://quarto.org) Markdown and get the steady layout of a PowerPoint slide master. The title is always in the upper left, the content starts at the same height on every slide, and images are scaled to fit.
+
+{{< deck template.html "The template presentation" >}}
+
+Click the slide and use the arrow keys to move through the presentation.
+
+## Get started
+
+You need [Quarto](https://quarto.org/docs/get-started/) 1.7 or later.
+
+::: {.panel-tabset}
+
+### New presentation
+
+Run this in the folder where you want the presentation:
+
+```{.bash filename="Terminal"}
+quarto use template simenkva/quarto-ppt
+```
+
+You get a `.qmd` file with one slide for most of the layouts. Delete what you do not need.
+
+### Existing project
+
+Run this in the project folder:
+
+```{.bash filename="Terminal"}
+quarto add simenkva/quarto-ppt
+```
+
+Then choose the format in your document or in `_quarto.yml`:
+
+```yaml
+format: ppt-revealjs
+```
+
+:::
+
+Show the presentation while you work on it:
+
+```{.bash filename="Terminal"}
+quarto preview presentation.qmd
+```
+
+The result is an HTML presentation that opens in a web browser. It is not a `.pptx` file.
+
+## Your first slides
+
+A level-1 heading makes a section slide, and a level-2 heading makes an ordinary slide. Put the content in a layout, which is a block that starts and ends with `:::`.
+
+```{.markdown filename="presentation.qmd"}
+---
+title: "My presentation"
+author: "My name"
+format: ppt-revealjs
+---
+
+# Introduction
+
+## Why this matters
+
+::: {.slide-content}
+
+- First point
+- Second point
+
+:::
+```
+
+## Where to go next
+
+- [Text layouts](text-layouts.qmd), [images](images.qmd) and [web pages and videos](media.qmd) show the layouts you can choose from.
+- [Callouts](callouts.qmd) explains how to point at something on a slide.
+- [Fonts and colors](styling.qmd) shows how to give the slides your own style.
+- [Reference](reference.qmd) lists all classes and settings.

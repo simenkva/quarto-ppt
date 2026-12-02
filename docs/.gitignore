@@ -1,0 +1,12 @@
+/.quarto/
+/_site/
+# Copied from the repository root by sync.ts
+/_extensions/
+/assets/
+/examples/
+/template.qmd
+
+**/*.quarto_ipynb
+
+# Source file, although *.html is ignored in the main folder
+!/scale-decks.html

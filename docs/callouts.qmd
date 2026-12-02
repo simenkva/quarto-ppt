@@ -1,0 +1,57 @@
+---
+title: "Callouts"
+---
+
+A `.ppt-callout` is a box with a line that points at something on the slide. It can be placed at fixed coordinates or follow a part of the text.
+
+These are not the same as [Quarto's own callout blocks](https://quarto.org/docs/authoring/callouts.html), such as `.callout-note`, which you can also use.
+
+## Fixed coordinates
+
+All positions and sizes are percentages of the slide. The upper left corner is `0, 0` and the lower right corner is `100, 100`.
+
+{{< slide callout-at-coordinates >}}
+
+| Attribute | Meaning | Default |
+|:--|:--|:--|
+| `x`, `y` | Center of the box | `50`, `50` |
+| `dx`, `dy` | Width and height of the box | `20`, `10` |
+| `x2`, `y2` | Where the line ends | Center of the box, so no line is visible |
+
+## Pointing at text or images
+
+With fixed coordinates, you have to adjust the callout when the slide changes. Instead, you can give the target a name with `data-ppt-anchor` and use that name as the `target`:
+
+{{< slide callout-on-a-phrase >}}
+
+The anchor can be on text, an image or a block, but it must be on the same slide as the callout.
+
+### Letting the box follow too
+
+Use `relx` and `rely` instead of `x` and `y` to place the box relative to the target. Positive numbers move it right and down.
+
+{{< slide callout-that-follows-a-phrase >}}
+
+## Showing a callout on click
+
+Add `.fragment` to show the box and the line together in one step.
+
+{{< slide callout-as-a-fragment >}}
+
+Click the arrow on the slide to show the callout.
+
+Other [fragment classes](https://quarto.org/docs/presentations/revealjs/advanced.html#fragments) work as well. To set the order, use `data-fragment-index`, for example `data-fragment-index="2"`.
+
+## Colors
+
+Callouts use the colors of your [style](styling.qmd). You can change a single callout with `style`:
+
+{{< slide callout-with-its-own-colors >}}
+
+To change all callouts, set the same properties in [`custom.scss`](styling.qmd#other-settings). They are listed in the [reference](reference.qmd#callouts).
+
+## Good to know
+
+- The box does not grow with its content. If the text is too long, the box gets a scroll bar, so increase `dy`.
+- Lines are straight and have no arrowhead.
+- In PDF export, a callout with a `target` loses its line, and the box is not moved by `relx` and `rely`. Use fixed coordinates if you need a PDF.

@@ -1,0 +1,50 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: sync.ts
+  render:
+    - "*.qmd"
+    - "examples/*/example.qmd"
+
+website:
+  title: "PPT Reveal"
+  description: "A PowerPoint-like Quarto format for Reveal.js presentations"
+  site-url: https://simenkva.github.io/quarto-ppt/
+  repo-url: https://github.com/simenkva/quarto-ppt
+  repo-subdir: docs
+  repo-actions: [edit, issue]
+  page-navigation: true
+  sidebar:
+    style: docked
+    search: true
+    tools:
+      - icon: github
+        href: https://github.com/simenkva/quarto-ppt
+        text: Source code
+    contents:
+      - text: Introduction
+        href: index.qmd
+      - section: Guide
+        contents:
+          - text-layouts.qmd
+          - images.qmd
+          - media.qmd
+          - callouts.qmd
+          - styling.qmd
+          - presenting.qmd
+      - section: More
+        contents:
+          - examples.qmd
+          - reference.qmd
+          - development.qmd
+
+format:
+  html:
+    theme: [cosmo, site.scss]
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    include-after-body: scale-decks.html
+
+shortcodes:
+  - slide.lua

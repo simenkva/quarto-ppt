@@ -1,0 +1,61 @@
+---
+title: "Presenting and sharing"
+---
+
+The format is based on Reveal.js, so everything in Quarto's [guide to presenting](https://quarto.org/docs/presentations/revealjs/presenting.html) works here too. This page covers the most common tasks.
+
+## Keyboard shortcuts
+
+| Key | Action |
+|:--|:--|
+| {{< kbd Space >}} | Next step or slide |
+| {{< kbd Shift-Space >}} | Previous step or slide |
+| {{< kbd F >}} | Full screen |
+| {{< kbd S >}} | Speaker view with notes and a timer |
+| {{< kbd O >}} | Overview of all slides |
+| {{< kbd E >}} | Switch to the PDF view and back |
+
+## Footer and slide number
+
+```yaml
+format:
+  ppt-revealjs:
+    footer: "Presentation title · My name"
+    slide-number: true
+```
+
+Slide numbers are on by default. To hide both on one slide, add `.no-footer` to the heading:
+
+```markdown
+## A clean slide {.no-footer}
+```
+
+They are always hidden on section slides, message slides, full-slide web pages and full-slide videos.
+
+## Speaker notes
+
+Notes are shown only in the speaker view:
+
+```markdown
+::: {.notes}
+Remember to mention the second experiment.
+:::
+```
+
+## Sending the presentation to others
+
+By default, the HTML file needs the folder next to it, with a name that ends in `_files`. To get a single file that you can send by email, use:
+
+```yaml
+format:
+  ppt-revealjs:
+    embed-resources: true
+```
+
+## PDF
+
+1. Open the presentation in Chrome or Edge.
+2. Press {{< kbd E >}} to switch to the PDF view.
+3. Print the page and choose to save it as a PDF. Turn on background graphics and set the margins to none.
+
+Check slides with [callouts](callouts.qmd#good-to-know), web pages and videos in the PDF.

@@ -1,0 +1,47 @@
+---
+title: "Web pages and videos"
+---
+
+You can show live web pages on your slides and use them while you present. This needs an internet connection, and some websites do not allow it. Test the page before your talk: if the website does not allow it, the frame is empty.
+
+## Web page in a column
+
+Add `.iframe-column` to the column. A paragraph after the web page becomes its caption.
+
+{{< slide web-page-in-a-column >}}
+
+## Web page below the title
+
+Add `.iframe-fill` to the slide heading.
+
+{{< slide web-page-below-the-title >}}
+
+## Web page on the whole slide
+
+Use a heading without text. The footer and slide number are hidden.
+
+{{< slide full-slide-web-page >}}
+
+When you click in the web page, it receives your key presses. Use the arrows at the edges of the slide to move on.
+
+## Videos
+
+Put the video in a `.video-slide` block to fit it to the space below the title:
+
+```markdown
+## Experiment
+
+::: {.video-slide}
+{{{< video experiment.mp4 >}}}
+:::
+```
+
+Add `.video-only` to a heading without text to use the whole slide:
+
+```markdown
+## {.video-only}
+
+::: {.video-slide}
+{{{< video experiment.mp4 >}}}
+:::
+```

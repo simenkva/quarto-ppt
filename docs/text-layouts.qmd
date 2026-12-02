@@ -1,0 +1,84 @@
+---
+title: "Text layouts"
+---
+
+Each example shows the Markdown for a slide, followed by the slide itself.
+
+## Title and content
+
+Use `.slide-content` for an ordinary slide.
+
+{{< slide title-and-content >}}
+
+## Section slide
+
+A level-1 heading makes a section slide. The footer and slide number are hidden.
+
+{{< slide section-title >}}
+
+The slides after a section slide belong to that section, until the next level-1 heading. The overview, which you open with {{< kbd O >}}, shows each section as a column.
+
+## Two columns
+
+Use `.ppt-columns` with two `.ppt-column` blocks. The outer block has one more colon than the inner ones, which makes the nesting easier to see.
+
+{{< slide two-columns >}}
+
+Inside columns and boxes, use level-3 headings (`###`) for subheadings.
+
+### Column widths
+
+Add one of these classes to `.ppt-columns` to change the widths: `.ratio-33-67`, `.ratio-40-60`, `.ratio-60-40` or `.ratio-67-33`.
+
+{{< slide wide-left-column >}}
+
+## Two boxes
+
+{{< slide two-boxes >}}
+
+Add `.auto-height` to make the boxes only as tall as their content. This leaves room for text below them.
+
+{{< slide boxes-with-text-below >}}
+
+## Statement
+
+Use a statement when the slide has a single message.
+
+{{< slide main-result >}}
+
+## Equations, code and tables
+
+`.technical-content` gives a compact layout with smaller tables.
+
+{{< slide equation-code-and-table >}}
+
+## Long source code
+
+Add `.source-column` to a column with one code block. The block fills the column and can be scrolled, and long lines are wrapped.
+
+{{< slide source-code >}}
+
+## Lists in steps
+
+Quarto's own `.incremental` shows every list item separately, also the nested ones. With `.incremental-top`, each main point appears together with its sub-points.
+
+{{< slide step-by-step >}}
+
+Click the arrow on the slide to show the next point.
+
+## When the text does not fit
+
+Content that is too long runs off the bottom of the slide. Shorten it or split it into two slides if you can. Otherwise, these classes help:
+
+- `.compact` reduces the line spacing.
+- `.small` reduces the text size.
+
+```markdown
+::: {.slide-content .compact}
+
+- Many
+- short
+- points
+
+:::
+```
