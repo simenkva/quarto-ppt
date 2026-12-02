@@ -528,3 +528,7 @@ This avoids duplicating the number in the footer. Set `footer: false` globally, 
 6. Increase `version` in `_extension.yml` when publishing a change.
 
 Avoid global overflow hiding. If content exceeds its region, shorten it, use `.compact` or `.small`, or create a more suitable layout.
+
+## License
+
+[MIT](LICENSE)
