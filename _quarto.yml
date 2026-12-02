@@ -5,3 +5,4 @@ project:
   render:
     - template.qmd
     - "examples/*/example.qmd"
+    - "!docs/**"

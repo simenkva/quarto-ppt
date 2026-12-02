@@ -17,6 +17,21 @@ color:
 
 `primary` is the accent color. It is used for bullets, links, lines and callouts. The colors of boxes, tables, code and section slides are derived from the three colors.
 
+You can set more colors if you want to. Each one is optional:
+
+```{.yaml filename="_brand.yml"}
+color:
+  secondary: "#2F6F73"
+  dark: "#3A1F1A"
+  light: "#F3E9D8"
+```
+
+- `secondary` is the color of [callouts](callouts.qmd).
+- `dark` is the background of section slides.
+- `light` is the background of boxes and every second table row.
+
+The colors `info`, `success`, `warning` and `danger` are used for Quarto's own [callout blocks](https://quarto.org/docs/authoring/callouts.html): note, tip, warning and important.
+
 For dark slides, choose a dark `background` and a light `foreground`. You probably also want a dark theme for code:
 
 ```yaml
@@ -155,7 +170,7 @@ color:
 /*-- scss:rules --*/
 
 .reveal {
-  --ppt-callout-border-color: var(--brand-violet);
+  --ppt-title-accent: var(--brand-violet);
 }
 ```
 

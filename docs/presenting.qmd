@@ -58,4 +58,4 @@ format:
 2. Press {{< kbd E >}} to switch to the PDF view.
 3. Print the page and choose to save it as a PDF. Turn on background graphics and set the margins to none.
 
-Check slides with [callouts](callouts.qmd#good-to-know), web pages and videos in the PDF.
+Check slides with web pages and videos in the PDF.

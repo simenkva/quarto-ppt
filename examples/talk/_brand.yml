@@ -1,12 +1,12 @@
-# Serif text, condensed headings and a bright green accent.
+# Serif text, condensed headings, a bright green accent and violet callouts.
 color:
   palette:
     green: "#3EAF3E"
     violet: "#8B81FF"
-    lavender: "#BCB6FF"
   background: "#FFFFFF"
   foreground: "#000000"
   primary: green
+  secondary: violet
 
 typography:
   fonts:

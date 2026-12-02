@@ -1,7 +1,9 @@
 ---
 title: "Demo slides"
 subtitle: "The slides shown in the documentation"
-author: "Your Name"
+author:
+  - name: "Your Name"
+    affiliation: "Your Institution"
 date: today
 date-format: "D MMMM YYYY"
 search: false
@@ -328,7 +330,7 @@ Made with support from our partners.
 
 :::
 
-::: {.ppt-callout x="35" y="30" dx="24" dy="12" x2="63" y2="35"}
+::: {.ppt-callout x="35" y="30" x2="63" y2="35"}
 This is the sun.
 :::
 
@@ -336,7 +338,7 @@ This is the sun.
 
 The energy is proportional to [$n^2$]{data-ppt-anchor="square"}, so the levels spread out.
 
-::: {.ppt-callout x="65" y="55" dx="26" dy="14" target="square"}
+::: {.ppt-callout x="65" y="55" target="square"}
 The quantum number, $n = 1, 2, 3, \ldots$
 :::
 
@@ -344,7 +346,7 @@ The quantum number, $n = 1, 2, 3, \ldots$
 
 The energy is proportional to [$n^2$]{data-ppt-anchor="follow"}, so the levels spread out.
 
-::: {.ppt-callout dx="26" dy="14" target="follow" relx="10" rely="30"}
+::: {.ppt-callout target="follow" relx="10" rely="30"}
 The quantum number, $n = 1, 2, 3, \ldots$
 :::
 
@@ -352,13 +354,13 @@ The quantum number, $n = 1, 2, 3, \ldots$
 
 The energy is proportional to [$n^2$]{data-ppt-anchor="step"}, so the levels spread out.
 
-::: {.ppt-callout .fragment dx="26" dy="14" target="step" relx="10" rely="30"}
+::: {.ppt-callout .fragment target="step" relx="10" rely="30"}
 The quantum number, $n = 1, 2, 3, \ldots$
 :::
 
 ## Callout with its own colors
 
-::: {.ppt-callout x="50" y="45" dx="30" dy="16" style="--ppt-callout-background: #fff4e5; --ppt-callout-border-color: #d97706;"}
+::: {.ppt-callout x="50" y="45" style="--ppt-callout-background: #fff4e5; --ppt-callout-border-color: #d97706;"}
 A callout for warnings.
 :::
 

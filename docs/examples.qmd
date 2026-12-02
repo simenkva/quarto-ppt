@@ -6,7 +6,7 @@ Each style is a [brand file](styling.qmd) that you can copy and change. Save it 
 
 ## Talk
 
-Serif text, condensed headings and a green accent.
+Serif text, condensed headings, a green accent and violet callouts.
 
 {{< deck examples/talk/example.html#/text-and-a-callout "The talk style" >}}
 
@@ -18,22 +18,12 @@ Serif text, condensed headings and a green accent.
 {{< include ../examples/talk/_brand.yml >}}
 ```
 
-### `custom.scss`
-
-This file makes the callouts violet.
-
-```{.scss filename="custom.scss"}
-{{< include ../examples/talk/custom.scss >}}
-```
-
 ### Format
 
 ```yaml
 format:
   ppt-revealjs:
     html-math-method: mathml
-    theme:
-      - custom.scss
 ```
 
 :::

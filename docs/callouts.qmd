@@ -2,7 +2,7 @@
 title: "Callouts"
 ---
 
-A `.ppt-callout` is a box with a line that points at something on the slide. It can be placed at fixed coordinates or follow a part of the text.
+A `.ppt-callout` is a small box with a line that points at something on the slide. The box fits its text. It can be placed at fixed coordinates or follow a part of the text.
 
 These are not the same as [Quarto's own callout blocks](https://quarto.org/docs/authoring/callouts.html), such as `.callout-note`, which you can also use.
 
@@ -15,8 +15,9 @@ All positions and sizes are percentages of the slide. The upper left corner is `
 | Attribute | Meaning | Default |
 |:--|:--|:--|
 | `x`, `y` | Center of the box | `50`, `50` |
-| `dx`, `dy` | Width and height of the box | `20`, `10` |
-| `x2`, `y2` | Where the line ends | Center of the box, so no line is visible |
+| `x2`, `y2` | Where the line ends | No line |
+| `dx` | Fixed width of the box | Fits the text, up to 32% of the slide |
+| `dy` | Minimum height of the box | Fits the text |
 
 ## Pointing at text or images
 
@@ -24,7 +25,7 @@ With fixed coordinates, you have to adjust the callout when the slide changes. I
 
 {{< slide callout-on-a-phrase >}}
 
-The anchor can be on text, an image or a block, but it must be on the same slide as the callout.
+The line ends just outside the target. The anchor can be on text, an image or a block, but it must be on the same slide as the callout.
 
 ### Letting the box follow too
 
@@ -52,6 +53,5 @@ To change all callouts, set the same properties in [`custom.scss`](styling.qmd#o
 
 ## Good to know
 
-- The box does not grow with its content. If the text is too long, the box gets a scroll bar, so increase `dy`.
-- Lines are straight and have no arrowhead.
-- In PDF export, a callout with a `target` loses its line, and the box is not moved by `relx` and `rely`. Use fixed coordinates if you need a PDF.
+- Lines are straight and end in a dot. They cannot be bent around other content, so place the box where the line has a clear path.
+- Callouts also work in [PDF export](presenting.qmd#pdf).

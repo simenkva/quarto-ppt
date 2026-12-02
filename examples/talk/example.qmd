@@ -1,7 +1,9 @@
 ---
 title: "Talk"
 subtitle: "Serif text, condensed headings and a green accent"
-author: "Your Name"
+author:
+  - name: "Your Name"
+    affiliation: "Your Institution"
 date: today
 date-format: "D MMMM YYYY"
 brand: _brand.yml
@@ -9,8 +11,6 @@ format:
   ppt-revealjs:
     html-math-method: mathml
     footer: "Talk · Your Name"
-    theme:
-      - custom.scss
 ---
 
 {{< include ../_content.qmd >}}

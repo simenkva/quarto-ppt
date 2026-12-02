@@ -66,6 +66,10 @@ These settings in [`_brand.yml`](styling.qmd) are used. All are optional.
 |:--|:--|
 | `color.primary` | Accent color |
 | `color.background`, `color.foreground` | Slide background and text |
+| `color.secondary` | Callouts: border, line and dot |
+| `color.dark` | Background of section slides |
+| `color.light` | Background of boxes and striped table rows; not used on dark slides |
+| `color.info`, `color.success`, `color.warning`, `color.danger` | Quarto's callout blocks: note, tip, warning and important |
 | `color.link` or `typography.link.color` | Links, if they should differ from the accent |
 | `typography.base` | Text: `family`, `size`, `weight`, `line-height` |
 | `typography.headings` | Headings: `family`, `weight`, `color`, `line-height` |
@@ -102,7 +106,7 @@ Set these in [`custom.scss`](styling.qmd#other-settings). The defaults below app
 | `--ppt-muted` | `#68717b` | Captions, footer and subtitle |
 | `--ppt-slide-bg` | `#ffffff` | Slide background |
 | `--ppt-border` | `#d6dde5` | Borders |
-| `--ppt-surface` | `#f8fafc` | Boxes, callouts and striped table rows |
+| `--ppt-surface` | `#f8fafc` | Boxes and striped table rows |
 | `--ppt-content-box-bg` | Same as `--ppt-surface` | Boxes |
 | `--ppt-table-stripe-bg` | Same as `--ppt-surface` | Every second table row |
 | `--ppt-table-header-bg` | `#edf3f8` | Table header |
@@ -149,12 +153,15 @@ Lengths in `px` refer to a slide of 1600 × 900 pixels.
 
 | Property | Default | Used for |
 |:--|:--|:--|
-| `--ppt-callout-background` | Same as `--ppt-surface` | Box background |
+| `--ppt-callout-background` | Slide background, slightly lighter on dark slides | Box background |
 | `--ppt-callout-color` | Text color | Text |
-| `--ppt-callout-border-color` | Accent | Box border |
-| `--ppt-callout-line-color` | Accent | Line |
-| `--ppt-callout-border-width` | `1px` | Box border |
+| `--ppt-callout-border-color` | `secondary` in the brand file, or accent | Box border |
+| `--ppt-callout-line-color` | `secondary` in the brand file, or accent | Line and dot |
+| `--ppt-callout-border-width` | `2px` | Box border |
 | `--ppt-callout-line-width` | `2px` | Line |
+| `--ppt-callout-dot-size` | `14px` | Dot at the end of the line |
+| `--ppt-callout-shadow` | `0 8px 24px rgba(0, 0, 0, 0.16)` | Shadow of the box; `none` removes it |
+| `--ppt-callout-max-width` | `32%` | Largest width of a box without `dx` |
 | `--ppt-callout-radius` | Same as `--ppt-radius` | Rounded corners |
-| `--ppt-callout-font-size` | `0.62em` | Text size |
-| `--ppt-callout-padding` | `0.5em 0.65em` | Space around the text |
+| `--ppt-callout-font-size` | `0.7em` | Text size |
+| `--ppt-callout-padding` | `0.5em 0.85em` | Space around the text |

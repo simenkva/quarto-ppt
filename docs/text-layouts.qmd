@@ -12,7 +12,9 @@ The title slide is made from the information at the top of the file:
 ---
 title: "Presentation title"
 subtitle: "Subtitle"
-author: "Your Name"
+author:
+  - name: "Your Name"
+    affiliation: "Your Institution"
 date: today
 date-format: "D MMMM YYYY"
 format: ppt-revealjs
@@ -20,6 +22,8 @@ format: ppt-revealjs
 ```
 
 {{< deck demo.html "The title slide" >}}
+
+If you do not need an institution, write `author: "Your Name"`. For several authors, add one `- name:` entry for each.
 
 `date` can be `today` or a fixed date such as `2026-12-01`. `date-format` sets how it is written; see the [date formats in Quarto](https://quarto.org/docs/reference/dates.html). Set `lang`, for example `lang: nb` for Norwegian, to get the name of the month in your language.
 

@@ -12,7 +12,7 @@ A short line that introduces the next part.
 
 ::::
 
-::: {.ppt-callout dx="26" dy="14" target="wave" relx="22" rely="26"}
+::: {.ppt-callout target="wave" relx="22" rely="26"}
 Callouts use the same colors.
 :::
 

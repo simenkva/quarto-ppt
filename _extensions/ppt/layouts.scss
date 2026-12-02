@@ -12,10 +12,13 @@ $ppt-background-message-size: 1.95em !default;
 $ppt-background-message-max-width: 78% !default;
 $ppt-background-message-padding: 0.2em 0.34em !default;
 $ppt-source-font-size: 0.42em !default;
-$ppt-callout-border-width: 1px !default;
+$ppt-callout-border-width: 2px !default;
 $ppt-callout-line-width: 2px !default;
-$ppt-callout-font-size: 0.62em !default;
-$ppt-callout-padding: 0.5em 0.65em !default;
+$ppt-callout-font-size: 0.7em !default;
+$ppt-callout-padding: 0.5em 0.85em !default;
+$ppt-callout-max-width: 32% !default;
+$ppt-callout-dot-size: 14px !default;
+$ppt-callout-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !default;
 
 /*-- scss:rules --*/
 
@@ -41,15 +44,18 @@ $ppt-callout-padding: 0.5em 0.65em !default;
 /* Set on .reveal to follow overrides made there; see theme.scss. */
 .reveal {
   /* Positioned callouts (.ppt-callout) */
-  --ppt-callout-background: var(--ppt-surface);
+  --ppt-callout-background: #{$ppt-callout-background};
   --ppt-callout-color: var(--ppt-body-color);
-  --ppt-callout-border-color: var(--ppt-accent);
-  --ppt-callout-line-color: var(--ppt-accent);
+  --ppt-callout-border-color: #{$ppt-callout-border-color};
+  --ppt-callout-line-color: #{$ppt-callout-line-color};
   --ppt-callout-border-width: #{$ppt-callout-border-width};
   --ppt-callout-line-width: #{$ppt-callout-line-width};
   --ppt-callout-radius: var(--ppt-radius);
   --ppt-callout-font-size: #{$ppt-callout-font-size};
   --ppt-callout-padding: #{$ppt-callout-padding};
+  --ppt-callout-max-width: #{$ppt-callout-max-width};
+  --ppt-callout-dot-size: #{$ppt-callout-dot-size};
+  --ppt-callout-shadow: #{$ppt-callout-shadow};
 }
 
 *,
@@ -643,22 +649,48 @@ printing from dropping section-divider colors.
   vector-effect: non-scaling-stroke;
 }
 
+/* A wider line in the slide color, drawn under the visible one, keeps it
+   readable on top of images. */
+.ppt-callout-casing {
+  opacity: 0.85;
+  stroke: var(--ppt-slide-bg);
+  stroke-width: calc(var(--ppt-callout-line-width) + 4px);
+  vector-effect: non-scaling-stroke;
+}
+
+/* The end of the line. The ring in the slide color separates the dot from
+   whatever is behind it. */
+.ppt-callout-dot {
+  background: var(--ppt-callout-line-color);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ppt-slide-bg);
+  height: var(--ppt-callout-dot-size);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: var(--ppt-callout-dot-size);
+}
+
+/* The box fits its text. dx sets a fixed width and dy a minimum height. */
 .ppt-callout-box {
   background: var(--ppt-callout-background);
   border: var(--ppt-callout-border-width) solid var(--ppt-callout-border-color);
   border-radius: var(--ppt-callout-radius);
+  box-shadow: var(--ppt-callout-shadow);
   box-sizing: border-box;
   color: var(--ppt-callout-color);
   display: flex;
   flex-direction: column;
   font-size: var(--ppt-callout-font-size);
   justify-content: center;
-  line-height: 1.22;
-  overflow: auto;
+  line-height: 1.28;
+  max-width: var(--ppt-callout-max-width);
   padding: var(--ppt-callout-padding);
   pointer-events: auto;
   position: absolute;
   text-align: center;
+  text-wrap: balance;
+  transform: translate(-50%, -50%);
+  width: max-content;
 }
 
 .ppt-callout-box > :last-child {

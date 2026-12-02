@@ -1,7 +1,9 @@
 ---
 title: "Presentation title"
 subtitle: "One slide for each layout in the ppt format"
-author: "Your Name"
+author:
+  - name: "Your Name"
+    affiliation: "Your Institution"
 date: today
 date-format: "D MMMM YYYY"
 format:
@@ -264,7 +266,7 @@ Coordinates are percentages of the slide width and height.
 
 :::
 
-::: {.ppt-callout x="70" y="40" dx="24" dy="14" x2="40" y2="70"}
+::: {.ppt-callout x="70" y="40" x2="40" y2="70"}
 The box is centered on `(x, y)` and the line ends at `(x2, y2)`.
 :::
 
@@ -276,7 +278,7 @@ The line follows [this phrase]{data-ppt-anchor="anchor-demo"} when the slide is 
 
 :::
 
-::: {.ppt-callout x="70" y="65" dx="24" dy="14" target="anchor-demo"}
+::: {.ppt-callout x="70" y="65" target="anchor-demo"}
 Points at the phrase, not at a coordinate.
 :::
 
@@ -288,6 +290,6 @@ Both the box and the line follow [this phrase]{data-ppt-anchor="offset-demo"}.
 
 :::
 
-::: {.ppt-callout .fragment dx="24" dy="12" target="offset-demo" relx="20" rely="30"}
-Placed with `relx` and `rely`, and shown as a fragment.
+::: {.ppt-callout target="offset-demo" relx="20" rely="30"}
+Placed with `relx` and `rely`.
 :::

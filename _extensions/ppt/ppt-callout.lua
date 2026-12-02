@@ -48,7 +48,7 @@ local reserved_attributes = {
 }
 
 local callout_count = 0
-local target_dependency_added = false
+local dependency_added = false
 
 local function warn(label, message)
   quarto.log.warning(string.format("ppt-callout %s: %s", label, message))
@@ -56,16 +56,16 @@ end
 
 -- ppt-callout.js resolves target="name" against an element elsewhere on the
 -- same slide marked data-ppt-anchor="name", at render time in the browser
--- (Lua/Pandoc has no access to actual rendered layout). Only pulled in when
--- a callout actually uses `target`.
-local function ensure_target_dependency()
-  if target_dependency_added then
+-- (Lua/Pandoc has no access to actual rendered layout). It also narrows boxes
+-- with wrapped text to their longest line, which CSS cannot do.
+local function ensure_dependency()
+  if dependency_added then
     return
   end
-  target_dependency_added = true
+  dependency_added = true
   quarto.doc.add_html_dependency({
     name = "ppt-callout",
-    version = "1.0.0",
+    version = "1.1.0",
     scripts = { "ppt-callout.js" },
   })
 end
@@ -82,20 +82,31 @@ local function parse_percentage(raw, default, name, label)
   return value
 end
 
-local function parse_dimension(raw, default, name, label)
-  local value = parse_percentage(raw, default, name, label)
-  if value < 0 then
-    warn(label, string.format("%s cannot be negative (%s); using default %s.", name, tostring(value), tostring(default)))
-    return default
+-- Returns nil, meaning "fit the text", if the size is missing or invalid.
+local function parse_dimension(raw, name, label)
+  if raw == nil then
+    return nil
+  end
+  local value = tonumber(raw)
+  if value == nil or value <= 0 then
+    warn(label, string.format('invalid %s="%s"; fitting the box to its text.', name, tostring(raw)))
+    return nil
   end
   return value
 end
 
 local function leader_line_svg(x, y, x2, y2)
-  return string.format(
-    '<svg class="ppt-callout-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="ppt-callout-line" x1="%s" y1="%s" x2="%s" y2="%s" /></svg>',
+  local ends = string.format(
+    'x1="%s" y1="%s" x2="%s" y2="%s"',
     tostring(x), tostring(y), tostring(x2), tostring(y2)
   )
+  return '<svg class="ppt-callout-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+    .. '<line class="ppt-callout-casing" ' .. ends .. ' />'
+    .. '<line class="ppt-callout-line" ' .. ends .. ' /></svg>'
+    .. string.format(
+      '<div class="ppt-callout-dot" style="left:%s%%;top:%s%%;" aria-hidden="true"></div>',
+      tostring(x2), tostring(y2)
+    )
 end
 
 function Div(el)
@@ -109,13 +120,14 @@ function Div(el)
   end
 
   callout_count = callout_count + 1
+  ensure_dependency()
   local label = el.identifier ~= "" and ("#" .. el.identifier) or ("#" .. tostring(callout_count) .. " (no id)")
 
   local attrs = el.attributes
   local x = parse_percentage(attrs["x"], 50, "x", label)
   local y = parse_percentage(attrs["y"], 50, "y", label)
-  local dx = parse_dimension(attrs["dx"], 20, "dx", label)
-  local dy = parse_dimension(attrs["dy"], 10, "dy", label)
+  local dx = parse_dimension(attrs["dx"], "dx", label)
+  local dy = parse_dimension(attrs["dy"], "dy", label)
   local x2 = parse_percentage(attrs["x2"], x, "x2", label)
   local y2 = parse_percentage(attrs["y2"], y, "y2", label)
 
@@ -134,6 +146,9 @@ function Div(el)
   end
 
   local wrapper_attributes = {}
+  if not dx then
+    wrapper_attributes["data-ppt-fit"] = "true"
+  end
   if attrs["data-fragment-index"] then
     wrapper_attributes["data-fragment-index"] = attrs["data-fragment-index"]
   end
@@ -148,7 +163,6 @@ function Div(el)
   end
   if target then
     wrapper_attributes["data-ppt-target"] = target
-    ensure_target_dependency()
   end
 
   -- relx/rely reposition the box relative to the resolved target, once it's
@@ -173,14 +187,20 @@ function Div(el)
     end
   end
 
-  local position_style = string.format(
-    "left:%s%%;top:%s%%;width:%s%%;height:%s%%;transform:translate(-50%%,-50%%);",
-    tostring(x), tostring(y), tostring(dx), tostring(dy)
-  )
+  local position_style = string.format("left:%s%%;top:%s%%;", tostring(x), tostring(y))
+  if dx then
+    position_style = position_style .. string.format("width:%s%%;max-width:none;", tostring(dx))
+  end
+  if dy then
+    position_style = position_style .. string.format("min-height:%s%%;", tostring(dy))
+  end
   box_attributes["style"] = position_style .. (box_attributes["style"] or "")
 
   local wrapper = pandoc.Div({}, pandoc.Attr("", wrapper_classes, wrapper_attributes))
-  wrapper.content:insert(pandoc.RawBlock("html", leader_line_svg(x, y, x2, y2)))
+  -- Without a target or an end point there is nothing to point at.
+  if target or attrs["x2"] or attrs["y2"] then
+    wrapper.content:insert(pandoc.RawBlock("html", leader_line_svg(x, y, x2, y2)))
+  end
   wrapper.content:insert(pandoc.Div(el.content, pandoc.Attr(el.identifier, box_classes, box_attributes)))
 
   return wrapper

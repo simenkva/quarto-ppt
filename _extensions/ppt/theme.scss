@@ -42,6 +42,14 @@
 $ppt-derive-colors: variable-exists("primary") or variable-exists("body-bg") or
   variable-exists("body-color") !default;
 
+// Optional brand colors that Quarto itself does not declare for Reveal.js.
+$light: null !default;
+$dark: null !default;
+$info: null !default;
+$success: null !default;
+$warning: null !default;
+$danger: null !default;
+
 $ppt-sans-fallback: (Arial, Helvetica, sans-serif) !default;
 $ppt-body-font: if(
   variable-exists("mainFont"),
@@ -110,10 +118,18 @@ $ppt-border-color: if(
   mix($ppt-body-color, $ppt-slide-background, 16%),
   #d6dde5
 ) !default;
+// The brand's light color is used only if the text is readable on it, which it
+// is not on a dark deck.
+$ppt-use-light: $light != null and
+  ppt-is-dark($light) == ppt-is-dark($ppt-slide-background);
 $ppt-surface-color: if(
-  $ppt-derive-colors,
-  mix($ppt-accent-color, $ppt-slide-background, 10%),
-  #f8fafc
+  $ppt-use-light,
+  $light,
+  if(
+    $ppt-derive-colors,
+    mix($ppt-accent-color, $ppt-slide-background, 10%),
+    #f8fafc
+  )
 ) !default;
 $ppt-blockquote-background: if(
   $ppt-derive-colors,
@@ -149,21 +165,45 @@ $ppt-code-block-background: if(
   )
 ) !default;
 $ppt-section-background: if(
-  $ppt-derive-colors,
-  // Sections stand out: a dark accent on light decks, the accent on dark ones.
+  $dark != null,
+  $dark,
   if(
-    ppt-is-dark($ppt-slide-background),
-    $ppt-accent-color,
-    mix(#000000, $ppt-accent-color, 40%)
-  ),
-  #102a43
+    $ppt-derive-colors,
+    // Sections stand out: a dark accent on light decks, the accent on dark ones.
+    if(
+        ppt-is-dark($ppt-slide-background),
+        $ppt-accent-color,
+        mix(#000000, $ppt-accent-color, 40%)
+      ),
+    #102a43
+  )
 ) !default;
 $ppt-section-text-color: ppt-text-on($ppt-section-background) !default;
 $ppt-section-muted-color: if(
-  $ppt-derive-colors,
+  $ppt-derive-colors or $dark != null,
   mix($ppt-section-text-color, $ppt-section-background, 78%),
   #cbd9e7
 ) !default;
+// Callouts: a card in the slide color; slightly raised from dark slides, where the
+// shadow is not visible.
+$ppt-callout-background: if(
+  ppt-is-dark($ppt-slide-background),
+  color-mix(in srgb, var(--ppt-body-color) 12%, var(--ppt-slide-bg)),
+  var(--ppt-slide-bg)
+) !default;
+$ppt-callout-border-color: if(
+  variable-exists("secondary"),
+  $secondary,
+  var(--ppt-accent)
+) !default;
+$ppt-callout-line-color: $ppt-callout-border-color !default;
+
+// Quarto's own callout blocks (.callout-note and so on)
+$callout-color-note: if($info != null, $info, #0d6efd) !default;
+$callout-color-tip: if($success != null, $success, #198754) !default;
+$callout-color-warning: if($warning != null, $warning, #ffc107) !default;
+$callout-color-important: if($danger != null, $danger, #dc3545) !default;
+
 $ppt-transparent-color: transparent !default;
 $ppt-background-image-overlay: $ppt-transparent-color !default;
 $ppt-background-message-text-color: #ffffff !default;
